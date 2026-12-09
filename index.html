@@ -39,11 +39,11 @@
     padding-bottom:calc(96px + env(safe-area-inset-bottom));
   }
   .wrap{max-width:520px;margin:0 auto;padding:0 20px}
-  .lang{display:flex;gap:6px;justify-content:center;padding:18px 0 0}
+  .lang{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:18px 0 0}
   .lang button{
-    font:600 12.5px/1 Pretendard,sans-serif;letter-spacing:.02em;
+    font:600 12px/1 Pretendard,sans-serif;letter-spacing:.01em;
     border:1px solid var(--line);background:transparent;color:var(--ink-soft);
-    padding:8px 13px;border-radius:999px;cursor:pointer;transition:.15s;
+    padding:8px 10px;border-radius:999px;cursor:pointer;transition:.15s;
   }
   .lang button[aria-pressed="true"]{background:var(--cocoa);border-color:var(--cocoa);color:var(--paper-2)}
   header.hero{text-align:center;padding:26px 0 22px}
@@ -78,10 +78,11 @@
   .row .name{flex:1;min-width:0;font-size:14.5px;font-family:Hahmlet,"Nanum Myeongjo",serif;letter-spacing:.01em}
   .row .name em{display:block;font-style:normal;font-size:11.5px;color:var(--ink-soft);
     font-family:Pretendard,sans-serif;margin-top:1px}
-  .price{font-family:"Bodoni Moda",serif;font-size:15px;width:74px;text-align:right;white-space:nowrap}
-  .price.muted{color:var(--ink-soft);font-size:13.5px}
+  .price{font-family:"Bodoni Moda",serif;font-size:15.5px;font-weight:600;color:var(--ink);
+    width:74px;text-align:right;white-space:nowrap}
+  .price.muted{color:var(--ink-soft);font-size:13.5px;font-weight:500}
   .price .won{font-size:11px;color:var(--ink-soft);margin-left:1px}
-  .single{font-family:"Bodoni Moda",serif;font-size:15px;text-align:right;white-space:nowrap}
+  .single{font-family:"Bodoni Moda",serif;font-size:15.5px;font-weight:600;color:var(--ink);text-align:right;white-space:nowrap}
 
   .member{margin:34px 0 0;background:var(--cocoa);color:var(--paper-2);border-radius:var(--radius);padding:22px 20px}
   .member h3{font-family:"Bodoni Moda",serif;font-size:19px;letter-spacing:.16em;margin:0 0 14px;font-weight:500;text-align:center}
@@ -155,6 +156,7 @@
     <button data-lang="ko" aria-pressed="true">한국어</button>
     <button data-lang="en" aria-pressed="false">English</button>
     <button data-lang="zh" aria-pressed="false">中文</button>
+    <button data-lang="ja" aria-pressed="false">日本語</button>
   </div>
 
   <header class="hero">
@@ -257,47 +259,57 @@ const T = {
     kHours:"营业时间", hours:"周一 ~ 周六 09:30 – 18:30 · 周日休息",
     kAddr:"地址", kTel:"电话", kWalk:"交通", walk:"海云台站1号出口步行4分钟 · 免费停车",
     mem:"会员", non:"非会员", free:"免费", won:"韩元"
+  },
+  ja:{
+    manicure:"Manicure & Pedicure", place:"海雲台 佑洞 プルジオ・ザ・ワン 218号 · 010-2163-7140",
+    membership:"会員制度", bookTitle:"予約 · お問い合わせ",
+    gallerySub:"施術写真", photoSoon:"写真準備中", photos:"写真",
+    bookDesc:"ご希望の日時とメニューをWhatsAppでお送りください。施術中は返信が遅れる場合があります。",
+    qrHint:"QRコードを読み取るとチャットが開きます。", btnWa:"WhatsApp予約", btnTel:"電話する",
+    kHours:"営業時間", hours:"月 ~ 土 09:30 – 18:30 · 日曜定休",
+    kAddr:"住所", kTel:"電話", kWalk:"アクセス", walk:"海雲台駅1番出口から徒歩4分 · 無料駐車場",
+    mem:"会員", non:"一般", free:"無料", won:"ウォン"
   }
 };
 
 const CAMERA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>';
 
 const SECTIONS = [
-  { key:"nail", title:"NAIL", ko:"손", en:"Hand", zh:"手部", items:[
-    {ko:"손케어", en:"Hand care", zh:"手部护理", a:"15,000", b:"18,000"},
-    {ko:"손케어 (남)", en:"Hand care (men)", zh:"手部护理（男士）", a:"20,000", b:"25,000"},
-    {ko:"손젤", en:"Gel nails", zh:"手部凝胶甲", a:"40,000", b:"40,000"},
-    {ko:"프렌치 or 그라", en:"French or gradient", zh:"法式或渐变", plus:"10,000"},
-    {ko:"자삽 제거", en:"Tip removal (own)", zh:"卸除自备甲", a:"무료", b:"5,000"},
-    {ko:"타삽 제거", en:"Tip removal (other shop)", zh:"卸除他家甲", a:"5,000", b:"10,000"}
+  { key:"nail", title:"NAIL", ko:"손", en:"Hand", zh:"手部", ja:"ハンド", items:[
+    {ko:"손케어", en:"Hand care", zh:"手部护理", ja:"ハンドケア", a:"15,000", b:"18,000"},
+    {ko:"손케어 (남)", en:"Hand care (men)", zh:"手部护理（男士）", ja:"ハンドケア（男性）", a:"20,000", b:"25,000"},
+    {ko:"손젤", en:"Gel nails", zh:"手部凝胶甲", ja:"ジェルネイル", a:"40,000", b:"40,000"},
+    {ko:"프렌치 or 그라", en:"French or gradient", zh:"法式或渐变", ja:"フレンチまたはグラデーション", plus:"10,000"},
+    {ko:"자삽 제거", en:"Tip removal (own)", zh:"卸除自备甲", ja:"自前チップのオフ", a:"무료", b:"5,000"},
+    {ko:"타삽 제거", en:"Tip removal (other shop)", zh:"卸除他家甲", ja:"他店チップのオフ", a:"5,000", b:"10,000"}
   ]},
-  { key:"pedi", title:"PEDI", ko:"발", en:"Foot", zh:"足部", items:[
-    {ko:"발케어", en:"Foot care", zh:"足部护理", a:"25,000", b:"30,000"},
-    {ko:"발케어 (남)", en:"Foot care (men)", zh:"足部护理（男士）", a:"30,000", b:"35,000"},
-    {ko:"발젤", en:"Gel pedicure", zh:"足部凝胶甲", a:"50,000", b:"50,000"},
-    {ko:"발각질", en:"Callus care", zh:"脚跟去角质", single:"40,000"},
-    {ko:"발각질 (남)", en:"Callus care (men)", zh:"脚跟去角质（男士）", single:"60,000"}
+  { key:"pedi", title:"PEDI", ko:"발", en:"Foot", zh:"足部", ja:"フット", items:[
+    {ko:"발케어", en:"Foot care", zh:"足部护理", ja:"フットケア", a:"25,000", b:"30,000"},
+    {ko:"발케어 (남)", en:"Foot care (men)", zh:"足部护理（男士）", ja:"フットケア（男性）", a:"30,000", b:"35,000"},
+    {ko:"발젤", en:"Gel pedicure", zh:"足部凝胶甲", ja:"ジェルペディキュア", a:"50,000", b:"50,000"},
+    {ko:"발각질", en:"Callus care", zh:"脚跟去角质", ja:"かかと角質ケア", single:"40,000"},
+    {ko:"발각질 (남)", en:"Callus care (men)", zh:"脚跟去角质（男士）", ja:"かかと角質ケア（男性）", single:"60,000"}
   ]},
-  { key:"option", title:"OPTION", ko:"추가", en:"Add-on", zh:"附加", items:[
-    {ko:"컬러추가", en:"Extra color", zh:"加色", single:"5,000"},
-    {ko:"실크랩핑", en:"Silk wrapping", zh:"丝绸加固", single:"5,000"},
-    {ko:"팁연장 (EA)", en:"Tip extension (per nail)", zh:"延甲（每指）", single:"10,000"},
-    {ko:"자석젤 / 파우더", en:"Magnetic gel / powder", zh:"磁吸胶 / 粉", single:"10,000"},
-    {ko:"풀스톤", en:"Full stone", zh:"全钻", single:"20,000"}
+  { key:"option", title:"OPTION", ko:"추가", en:"Add-on", zh:"附加", ja:"オプション", items:[
+    {ko:"컬러추가", en:"Extra color", zh:"加色", ja:"カラー追加", single:"5,000"},
+    {ko:"실크랩핑", en:"Silk wrapping", zh:"丝绸加固", ja:"シルク補強", single:"5,000"},
+    {ko:"팁연장 (EA)", en:"Tip extension (per nail)", zh:"延甲（每指）", ja:"チップ延長（1本）", single:"10,000"},
+    {ko:"자석젤 / 파우더", en:"Magnetic gel / powder", zh:"磁吸胶 / 粉", ja:"マグネットジェル / パウダー", single:"10,000"},
+    {ko:"풀스톤", en:"Full stone", zh:"全钻", ja:"フルストーン", single:"20,000"}
   ]},
-  { key:"lash", title:"EYELASH", ko:"속눈썹", en:"Lash", zh:"睫毛", items:[
-    {ko:"속눈썹펌", en:"Lash lift", zh:"睫毛烫", single:"30,000"},
-    {ko:"틴팅 속눈썹펌", en:"Tinted lash lift", zh:"染色睫毛烫", single:"40,000"}
+  { key:"lash", title:"EYELASH", ko:"속눈썹", en:"Lash", zh:"睫毛", ja:"まつげ", items:[
+    {ko:"속눈썹펌", en:"Lash lift", zh:"睫毛烫", ja:"まつげパーマ", single:"30,000"},
+    {ko:"틴팅 속눈썹펌", en:"Tinted lash lift", zh:"染色睫毛烫", ja:"ティントまつげパーマ", single:"40,000"}
   ]}
 ];
 
 const MEMBERSHIP = [
-  {ko:"30만원", en:"300,000", zh:"30万韩元", amt:"50,000",
-   d:{ko:"1인 사용 · 유효기간 1년", en:"One person · valid 1 year", zh:"限本人 · 有效期1年"}},
-  {ko:"50만원", en:"500,000", zh:"50万韩元", amt:"80,000",
-   d:{ko:"유효기간 1년 · 모든 시술 및 제품", en:"Valid 1 year · all services and products", zh:"有效期1年 · 全部项目及产品"}},
-  {ko:"100만원", en:"1,000,000", zh:"100万韩元", amt:"150,000",
-   d:{ko:"패밀리 · 유효기간 2년 · 모든 시술 및 제품", en:"Family · valid 2 years · all services and products", zh:"家庭 · 有效期2年 · 全部项目及产品"}}
+  {ko:"30만원", en:"300,000", zh:"30万韩元", ja:"30万ウォン", amt:"50,000",
+   d:{ko:"1인 사용 · 유효기간 1년", en:"One person · valid 1 year", zh:"限本人 · 有效期1年", ja:"1名利用 · 有効期限1年"}},
+  {ko:"50만원", en:"500,000", zh:"50万韩元", ja:"50万ウォン", amt:"80,000",
+   d:{ko:"유효기간 1년 · 모든 시술 및 제품", en:"Valid 1 year · all services and products", zh:"有效期1年 · 全部项目及产品", ja:"有効期限1年 · 全メニューおよび製品"}},
+  {ko:"100만원", en:"1,000,000", zh:"100万韩元", ja:"100万ウォン", amt:"150,000",
+   d:{ko:"패밀리 · 유효기간 2년 · 모든 시술 및 제품", en:"Family · valid 2 years · all services and products", zh:"家庭 · 有效期2年 · 全部项目及产品", ja:"ファミリー · 有効期限2年 · 全メニューおよび製品"}}
 ];
 
 let lang = sessionStorage.getItem("nt_lang") || "ko";
@@ -325,7 +337,7 @@ function render(){
     const head = `<div class="sec">
       <div class="sec-head">
         <h2 class="sec-title">${s.title}</h2>
-        <span class="sec-sub">${nm({ko:s.ko,en:s.en,zh:s.zh})}</span>
+        <span class="sec-sub">${nm({ko:s.ko,en:s.en,zh:s.zh,ja:s.ja})}</span>
         <button class="sec-photo" data-s="${s.key}">${CAMERA}<span>${t("photos")}</span></button>
       </div>
       ${hasTwo ? `<div class="cols"><span>${t("mem")}</span><span>${t("non")}</span></div>` : ""}
@@ -372,12 +384,12 @@ document.querySelectorAll(".lang button").forEach(b=>{
 
 /* 시술 사진: src에 사진 경로를 넣으면 그 사진으로 바뀝니다 */
 const GALLERY = [
-  {sec:"nail", src:null, cap:{ko:"손 젤 네일", en:"Gel nails", zh:"手部凝胶甲"}},
-  {sec:"pedi", src:null, cap:{ko:"발 젤", en:"Gel pedicure", zh:"足部凝胶甲"}},
-  {sec:"nail", src:null, cap:{ko:"네일 아트", en:"Nail art", zh:"美甲设计"}},
-  {sec:"pedi", src:null, cap:{ko:"발각질 케어", en:"Callus care", zh:"脚跟护理"}},
-  {sec:"lash", src:null, cap:{ko:"속눈썹펌", en:"Lash lift", zh:"睫毛烫"}},
-  {sec:"studio", src:null, cap:{ko:"매장 안내", en:"The studio", zh:"店内"}}
+  {sec:"nail", src:null, cap:{ko:"손 젤 네일", en:"Gel nails", zh:"手部凝胶甲", ja:"ジェルネイル"}},
+  {sec:"pedi", src:null, cap:{ko:"발 젤", en:"Gel pedicure", zh:"足部凝胶甲", ja:"ジェルペディキュア"}},
+  {sec:"nail", src:null, cap:{ko:"네일 아트", en:"Nail art", zh:"美甲设计", ja:"ネイルアート"}},
+  {sec:"pedi", src:null, cap:{ko:"발각질 케어", en:"Callus care", zh:"脚跟护理", ja:"かかと角質ケア"}},
+  {sec:"lash", src:null, cap:{ko:"속눈썹펌", en:"Lash lift", zh:"睫毛烫", ja:"まつげパーマ"}},
+  {sec:"studio", src:null, cap:{ko:"매장 안내", en:"The studio", zh:"店内", ja:"店内"}}
 ];
 
 function galRender(){
