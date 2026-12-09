@@ -50,6 +50,9 @@
   .tree{width:46px;height:46px;fill:var(--cocoa);margin-bottom:6px}
   .logo{width:auto;height:74px;display:block;margin:0 auto 10px;
     filter:brightness(0) invert(1);opacity:.95}
+  .brandimg{width:min(88%,300px);height:auto;display:block;margin:0 auto 2px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0 0 0 0);white-space:nowrap;border:0}
   @media (prefers-color-scheme: dark){ .tree{fill:var(--accent)} }
   .brand{
     font-family:"Bodoni Moda","Times New Roman",serif;
@@ -150,8 +153,8 @@
   </div>
 
   <header class="hero">
-    <img class="logo" src="logo.png" alt="Nail Tree">
-    <h1 class="brand">Nail Tree<sub data-i="manicure">Manicure &amp; Pedicure</sub></h1>
+    <h1 class="sr-only">Nail Tree — Manicure &amp; Pedicure</h1>
+    <img class="brandimg" src="brand.png" alt="Nail Tree · Manicure &amp; Pedicure">
     <p data-i="place">부산 해운대 · 우동</p>
   </header>
 
