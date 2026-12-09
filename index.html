@@ -46,6 +46,9 @@
     padding:8px 10px;border-radius:999px;cursor:pointer;transition:.15s;
   }
   .lang button[aria-pressed="true"]{background:var(--cocoa);border-color:var(--cocoa);color:var(--paper-2)}
+  @media (prefers-color-scheme: dark){
+    .lang button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#191410}
+  }
   header.hero{text-align:center;padding:26px 0 22px}
   .tree{width:46px;height:46px;fill:var(--cocoa);margin-bottom:6px}
   .logo{width:auto;height:74px;display:block;margin:0 auto 10px;
@@ -137,7 +140,7 @@
     font-size:13.5px;font-weight:600;letter-spacing:.01em;
   }
   .btn-wa{background:#25D366;color:#0b2e18}
-  .btn-tel{background:transparent;border:1px solid var(--cocoa);color:var(--ink)}
+  .btn-tel{background:transparent;border:1px solid var(--line);color:var(--ink)}
 
   .info{margin:26px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.85}
   .info b{color:var(--ink);font-weight:600}
