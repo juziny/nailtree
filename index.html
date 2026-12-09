@@ -81,6 +81,10 @@
   .mrow span.amt{font-family:"Bodoni Moda",serif;font-size:17px;color:var(--accent-soft)}
   .mrow em{font-style:normal;font-size:11.5px;opacity:.72;display:block;width:100%}
 
+  .sec-photo{margin-left:auto;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);
+    background:var(--paper-2);color:var(--ink-soft);font:600 10.5px/1 Pretendard,sans-serif;
+    letter-spacing:.04em;padding:5px 8px;border-radius:999px;cursor:pointer;align-self:center}
+  .sec-photo svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7}
   .gal-sec{margin:30px 0 0}
   .gal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
   .gal-item{position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:14px;overflow:hidden;
@@ -98,6 +102,11 @@
   .viewer.open{display:flex}
   .viewer img{max-width:100%;max-height:76vh;border-radius:14px;display:block}
   .viewer p{color:#f3e9dc;font-size:13.5px;text-align:center;margin:14px 0 0}
+  .vnav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;
+    border:none;background:rgba(255,255,255,.16);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:none}
+  .vprev{left:12px}
+  .vnext{right:12px}
+  .viewer .vnum{font-size:11.5px;color:rgba(243,233,220,.6);margin:6px 0 0;letter-spacing:.1em}
   .vclose{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:40px;height:40px;
     border-radius:50%;border:none;background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:1;cursor:pointer}
 
@@ -189,9 +198,12 @@
 
 <div class="viewer" id="viewer" aria-hidden="true">
   <button class="vclose" id="vclose" aria-label="닫기">×</button>
+  <button class="vnav vprev" id="vprev" aria-label="이전">‹</button>
+  <button class="vnav vnext" id="vnext" aria-label="다음">›</button>
   <div style="text-align:center">
     <img id="vimg" alt="">
     <p id="vcap"></p>
+    <p class="vnum" id="vnum"></p>
   </div>
 </div>
 
@@ -207,7 +219,7 @@ const T = {
   ko:{
     manicure:"Manicure & Pedicure", place:"부산 해운대 · 우동",
     membership:"MEMBERSHIP", bookTitle:"예약 · 문의",
-    gallerySub:"시술 사진", photoSoon:"사진 준비 중",
+    gallerySub:"시술 사진", photoSoon:"사진 준비 중", photos:"사진",
     bookDesc:"원하시는 날짜와 시간, 시술을 WhatsApp으로 보내주세요. 시술 중에는 답장이 조금 늦을 수 있어요.",
     qrHint:"QR을 찍으면 바로 대화가 열려요.", btnWa:"WhatsApp 예약", btnTel:"전화하기",
     kHours:"Hours", hours:"월 ~ 토 09:30 – 18:30 · 일요일 휴무",
@@ -217,7 +229,7 @@ const T = {
   en:{
     manicure:"Manicure & Pedicure", place:"Haeundae, Busan",
     membership:"MEMBERSHIP", bookTitle:"Booking & Contact",
-    gallerySub:"Our work", photoSoon:"Photos coming soon",
+    gallerySub:"Our work", photoSoon:"Photos coming soon", photos:"Photos",
     bookDesc:"Send your preferred date, time and service via WhatsApp. Replies may be slower while we are working on a client.",
     qrHint:"Scan the QR code to open the chat.", btnWa:"Book on WhatsApp", btnTel:"Call",
     kHours:"Hours", hours:"Mon – Sat 09:30 – 18:30 · Closed Sunday",
@@ -227,7 +239,7 @@ const T = {
   zh:{
     manicure:"Manicure & Pedicure", place:"釜山海云台 · 佑洞",
     membership:"会员制度", bookTitle:"预约 · 咨询",
-    gallerySub:"作品照片", photoSoon:"照片准备中",
+    gallerySub:"作品照片", photoSoon:"照片准备中", photos:"照片",
     bookDesc:"请通过WhatsApp发送您希望的日期、时间和项目。操作中回复可能稍慢。",
     qrHint:"扫描二维码即可开始对话。", btnWa:"WhatsApp预约", btnTel:"电话咨询",
     kHours:"营业时间", hours:"周一 ~ 周六 09:30 – 18:30 · 周日休息",
@@ -235,6 +247,8 @@ const T = {
     mem:"会员", non:"非会员", free:"免费", won:"韩元"
   }
 };
+
+const CAMERA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>';
 
 const SECTIONS = [
   { key:"nail", title:"NAIL", ko:"손", en:"Hand", zh:"手部", items:[
@@ -300,6 +314,7 @@ function render(){
       <div class="sec-head">
         <h2 class="sec-title">${s.title}</h2>
         <span class="sec-sub">${nm({ko:s.ko,en:s.en,zh:s.zh})}</span>
+        <button class="sec-photo" data-s="${s.key}">${CAMERA}<span>${t("photos")}</span></button>
       </div>
       ${hasTwo ? `<div class="cols"><span>${t("mem")}</span><span>${t("non")}</span></div>` : ""}
       ${s.items.map(i=>{
@@ -322,6 +337,10 @@ function render(){
     return head;
   }).join("");
 
+  menu.querySelectorAll(".sec-photo").forEach(b=>{
+    b.addEventListener("click", ()=>openSection(b.dataset.s));
+  });
+
   document.getElementById("mrows").innerHTML = MEMBERSHIP.map(m=>`
     <div class="mrow">
       <b>${nm(m)}</b>
@@ -341,12 +360,12 @@ document.querySelectorAll(".lang button").forEach(b=>{
 
 /* 시술 사진: src에 사진 경로를 넣으면 그 사진으로 바뀝니다 */
 const GALLERY = [
-  {src:null, cap:{ko:"손 젤 네일", en:"Gel nails", zh:"手部凝胶甲"}},
-  {src:null, cap:{ko:"발 젤", en:"Gel pedicure", zh:"足部凝胶甲"}},
-  {src:null, cap:{ko:"네일 아트", en:"Nail art", zh:"美甲设计"}},
-  {src:null, cap:{ko:"발각질 케어", en:"Callus care", zh:"脚跟护理"}},
-  {src:null, cap:{ko:"속눈썹펌", en:"Lash lift", zh:"睫毛烫"}},
-  {src:null, cap:{ko:"매장 안내", en:"The studio", zh:"店内"}}
+  {sec:"nail", src:null, cap:{ko:"손 젤 네일", en:"Gel nails", zh:"手部凝胶甲"}},
+  {sec:"pedi", src:null, cap:{ko:"발 젤", en:"Gel pedicure", zh:"足部凝胶甲"}},
+  {sec:"nail", src:null, cap:{ko:"네일 아트", en:"Nail art", zh:"美甲设计"}},
+  {sec:"pedi", src:null, cap:{ko:"발각질 케어", en:"Callus care", zh:"脚跟护理"}},
+  {sec:"lash", src:null, cap:{ko:"속눈썹펌", en:"Lash lift", zh:"睫毛烫"}},
+  {sec:"studio", src:null, cap:{ko:"매장 안내", en:"The studio", zh:"店内"}}
 ];
 
 function galRender(){
@@ -364,8 +383,26 @@ function galRender(){
   });
 }
 
+let vw = {list:[], i:0};
+
+function openSection(sec){
+  const list = GALLERY.map((g,i)=>({g,i})).filter(o=>o.g.sec === sec).map(o=>o.i);
+  if(!list.length) return;
+  vw.list = list; vw.i = 0; showViewer();
+}
+
 function openViewer(i){
-  const g = GALLERY[i];
+  vw.list = [i]; vw.i = 0; showViewer();
+}
+
+function stepViewer(d){
+  if(vw.list.length < 2) return;
+  vw.i = (vw.i + d + vw.list.length) % vw.list.length;
+  showViewer();
+}
+
+function showViewer(){
+  const g = GALLERY[vw.list[vw.i]];
   if(!g) return;
   const v = document.getElementById("viewer");
   const img = document.getElementById("vimg");
@@ -373,6 +410,10 @@ function openViewer(i){
   if(g.src){ img.src = g.src; img.style.display = "block"; }
   else { img.removeAttribute("src"); img.style.display = "none"; }
   cap.textContent = nm(g.cap) + (g.src ? "" : " · " + t("photoSoon"));
+  const many = vw.list.length > 1;
+  document.getElementById("vprev").style.display = many ? "block" : "none";
+  document.getElementById("vnext").style.display = many ? "block" : "none";
+  document.getElementById("vnum").textContent = many ? (vw.i + 1) + " / " + vw.list.length : "";
   v.classList.add("open");
   v.setAttribute("aria-hidden","false");
 }
@@ -384,6 +425,8 @@ function closeViewer(){
 }
 
 document.getElementById("vclose").addEventListener("click", closeViewer);
+document.getElementById("vprev").addEventListener("click", e=>{e.stopPropagation(); stepViewer(-1);});
+document.getElementById("vnext").addEventListener("click", e=>{e.stopPropagation(); stepViewer(1);});
 document.getElementById("viewer").addEventListener("click", e=>{
   if(e.target.id === "viewer") closeViewer();
 });
