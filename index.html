@@ -384,9 +384,14 @@ document.querySelectorAll(".lang button").forEach(b=>{
 
 /* 시술 사진: src에 사진 경로를 넣으면 그 사진으로 바뀝니다 */
 const GALLERY = [
-  {sec:"nail", src:null, cap:{ko:"손 젤 네일", en:"Gel nails", zh:"手部凝胶甲", ja:"ジェルネイル"}},
+  {sec:"nail", src:"photos/nail1.jpg", cap:{ko:"버건디 글리터 젤", en:"Burgundy & glitter gel", zh:"酒红闪粉凝胶甲", ja:"バーガンディラメジェル"}},
+  {sec:"nail", src:"photos/nail2.jpg", cap:{ko:"눈꽃 리본 아트", en:"Snowflake & ribbon art", zh:"雪花蝴蝶结美甲", ja:"雪の結晶リボンアート"}},
+  {sec:"nail", src:"photos/nail3.jpg", cap:{ko:"딥 버건디 시럽", en:"Deep burgundy syrup", zh:"深酒红透色凝胶", ja:"ディープバーガンディ"}},
+  {sec:"nail", src:"photos/nail4.jpg", cap:{ko:"블랙 스타 포인트", en:"Black star point art", zh:"黑色星星美甲", ja:"ブラックスターアート"}},
+  {sec:"nail", src:"photos/nail5.jpg", cap:{ko:"누드 시럽 크롬 파츠", en:"Nude syrup & chrome", zh:"裸粉透色立体饰品", ja:"ヌードシロップパーツ"}},
+  {sec:"nail", src:"photos/nail6.jpg", cap:{ko:"마그넷 눈꽃 아트", en:"Magnet snowflake art", zh:"猫眼雪花美甲", ja:"マグネット雪アート"}},
+  {sec:"nail", src:"photos/nail7.jpg", cap:{ko:"레드 프렌치 리본", en:"Red French & ribbon", zh:"红色法式蝴蝶结", ja:"レッドフレンチリボン"}},
   {sec:"pedi", src:null, cap:{ko:"발 젤", en:"Gel pedicure", zh:"足部凝胶甲", ja:"ジェルペディキュア"}},
-  {sec:"nail", src:null, cap:{ko:"네일 아트", en:"Nail art", zh:"美甲设计", ja:"ネイルアート"}},
   {sec:"pedi", src:null, cap:{ko:"발각질 케어", en:"Callus care", zh:"脚跟护理", ja:"かかと角質ケア"}},
   {sec:"lash", src:null, cap:{ko:"속눈썹펌", en:"Lash lift", zh:"睫毛烫", ja:"まつげパーマ"}},
   {sec:"studio", src:null, cap:{ko:"매장 안내", en:"The studio", zh:"店内", ja:"店内"}}
@@ -416,7 +421,15 @@ function openSection(sec){
 }
 
 function openViewer(i){
-  vw.list = [i]; vw.i = 0; showViewer();
+  const withSrc = GALLERY.map((g,idx)=>({g,idx})).filter(o=>o.g.src).map(o=>o.idx);
+  if(GALLERY[i] && GALLERY[i].src && withSrc.length > 1){
+    vw.list = withSrc;
+    vw.i = withSrc.indexOf(i);
+  } else {
+    vw.list = [i];
+    vw.i = 0;
+  }
+  showViewer();
 }
 
 function stepViewer(d){
