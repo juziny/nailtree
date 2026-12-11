@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAFAF7">
+<title>살롱 보름 · 가격표</title>
+<style>
+@font-face{font-family:'Pretendard';src:url('fonts/pretendard-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('fonts/pretendard-600.woff2') format('woff2');font-weight:500 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Marcellus';src:url('fonts/marcellus.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+
+:root{
+  --bg:#FAFAF7; --ink:#171614; --ink2:#8B887F; --line:#E5E2DA; --accent:#8A7A60;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:17px;line-height:1.55;
+  padding-bottom:calc(20px + env(safe-area-inset-bottom));
+}
+h1,h2,p{margin:0}
+a{color:inherit}
+.thinbar{
+  background:var(--ink);color:#F4F2ED;text-align:center;
+  font-size:11px;letter-spacing:.26em;padding:8px 10px;font-weight:500;text-transform:uppercase;
+}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px}
+
+header.top{padding:24px 20px 0}
+header.top .inner{max-width:520px;margin:0 auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px}
+.lang{display:flex;gap:4px}
+.lang button{
+  font:500 11.5px/1 Pretendard,sans-serif;letter-spacing:.08em;
+  border:0;background:transparent;color:var(--ink2);padding:7px 8px;cursor:pointer;
+  border-bottom:1px solid transparent;
+}
+.lang button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.wordmark{
+  font-family:Marcellus,"Times New Roman",serif;font-size:clamp(26px,8.2vw,34px);
+  letter-spacing:.2em;line-height:1.1;text-align:center;margin:14px 0 0;
+  font-weight:400;color:var(--ink);
+}
+.krname{font-size:12px;letter-spacing:.4em;color:var(--ink2);text-align:center;margin:12px 0 0}
+.tagline{font-size:15px;color:var(--ink);text-align:center;margin:18px 0 0;letter-spacing:.01em}
+.hairline{height:1px;background:var(--ink);opacity:.85;margin:22px 0 0}
+
+.photo{position:relative;margin:0 -20px}
+.photo img{display:block;width:100%;height:min(64vw,360px);object-fit:cover}
+.photo .cap{position:absolute;right:14px;bottom:12px;font-size:10.5px;letter-spacing:.24em;
+  text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+
+.info{margin:24px 0 0;border-top:1px solid var(--line)}
+.info .row{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:start}
+.info .ic{display:none}
+.info .k{font-size:11.5px;letter-spacing:.16em;color:var(--ink2);text-transform:uppercase;padding-top:3px}
+.info .v{font-size:15.5px;font-weight:500;line-height:1.4}
+.info .s{font-size:12.5px;color:var(--ink2);margin-top:1px}
+.info .s:empty{display:none}
+
+.tabs{position:sticky;top:0;z-index:30;display:flex;gap:18px;overflow-x:auto;
+  margin:26px -20px 0;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--line);
+  scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;text-decoration:none;font-size:13px;color:var(--ink2);
+  letter-spacing:.14em;display:flex;align-items:baseline;gap:6px;padding-bottom:2px;border-bottom:1px solid transparent}
+.tabs a b{font-size:9.5px;color:var(--accent);letter-spacing:.06em}
+.tabs a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+
+.sections{padding-top:2px}
+section[data-sec]{scroll-margin-top:58px;padding-top:30px}
+.sec-h{display:flex;align-items:baseline;gap:10px;padding-bottom:11px;border-bottom:1px solid var(--ink)}
+.sec-h h2{font-size:20px;font-weight:600;letter-spacing:.06em}
+.sec-h .en{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink2)}
+.sec-note{font-size:12.5px;color:var(--ink2);margin:11px 0 0;letter-spacing:.01em}
+.sec-note:empty{display:none}
+.items{margin-top:2px}
+.item{padding:15px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .head{display:flex;align-items:baseline;gap:10px}
+.item .n{font-size:18px;font-weight:500;letter-spacing:-.01em}
+.item .dot{display:none}
+.item .p{font-size:17.5px;font-weight:600;margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.item .d{font-size:12.5px;color:var(--ink2);margin-top:5px}
+.tag{font-size:10.5px;letter-spacing:.1em;color:var(--ink2);border:1px solid var(--line);
+  border-radius:2px;padding:1px 5px}
+.tag:empty{display:none}
+
+.note{margin:30px 0 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  font-size:12.5px;color:var(--ink2);text-align:center;line-height:1.6;letter-spacing:.01em}
+footer{margin:26px 0 0;padding:10px 0 36px;text-align:center}
+footer .mark{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink)}
+footer .disc{font-size:11px;color:var(--ink2);margin-top:8px;letter-spacing:.02em}
+
+@media (min-width:820px){
+  .wrap{max-width:960px}
+  header.top .bar{max-width:520px;margin:0 auto}
+  .photo{margin:0;border-radius:0}
+  .photo img{height:400px}
+  .sections{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start}
+  .wordmark{font-size:40px}
+}
+
+</style>
+</head>
+<body class="">
+
+<div class="thinbar"><span data-i="badge"></span> &nbsp;·&nbsp; 탑신디 QR 스마트 메뉴</div>
+
+
+<header class="top"><div class="inner">
+  <div class="bar"><div class="lang" role="group" aria-label="Language"><button data-lang="ko" aria-pressed="true">한국어</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="zh" aria-pressed="false">中文</button><button data-lang="ja" aria-pressed="false">日本語</button></div></div>
+  <div class="wordmark" data-i="name"></div>
+  <div class="krname" data-i="name_sub"></div>
+  <p class="tagline" data-i="tagline"></p>
+  <div class="hairline"></div>
+</div></header>
+
+<div class="wrap">
+  <div class="photo"><img src="hero.jpg" alt=""><span class="cap" data-i="hero_cap"></span></div>
+
+  <div class="info"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 2"/></svg></span><div class="tx"><div class="k" data-i="info0k"></div><div class="v" data-i="info0v"></div><div class="s" data-i="info0s"></div></div></div>
+<div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M20 14.4A8.4 8.4 0 1 1 9.6 4a7 7 0 0 0 10.4 10.4Z"/></svg></span><div class="tx"><div class="k" data-i="info1k"></div><div class="v" data-i="info1v"></div><div class="s" data-i="info1s"></div></div></div>
+<div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.4-5.6 6.4-10.4A6.4 6.4 0 0 0 5.6 10.6C5.6 15.4 12 21 12 21Z"/><circle cx="12" cy="10.4" r="2.1"/></svg></span><div class="tx"><div class="k" data-i="info2k"></div><div class="v" data-i="info2v"></div><div class="s" data-i="info2s"></div></div></div>
+<div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="5.4" width="16" height="14.2" rx="2"/><path d="M4 10h16M9.2 5.4v14.2"/></svg></span><div class="tx"><div class="k" data-i="info3k"></div><div class="v" data-i="info3v"></div><div class="s" data-i="info3s"></div></div></div></div>
+
+  <nav class="tabs" aria-label="Menu sections"><a href="#cut"><b>01</b><span data-i="tab_cut"></span></a><a href="#color"><b>02</b><span data-i="tab_color"></span></a><a href="#perm"><b>03</b><span data-i="tab_perm"></span></a><a href="#care"><b>04</b><span data-i="tab_care"></span></a></nav>
+  <main class="sections"><section id="cut" data-sec><div class="sec-h"><h2 data-i="sec_cut"></h2><span class="en" data-i="tab_cut"></span></div><p class="sec-note" data-i="snote_cut"></p><div class="items"><div class="item"><div class="head"><span class="n" data-i="n_cut_0"></span><span class="dot"></span><span class="p" data-p="30000"></span></div></div><div class="item"><div class="head"><span class="n" data-i="n_cut_1"></span><span class="dot"></span><span class="p" data-p="25000"></span></div></div><div class="item"><div class="head"><span class="n" data-i="n_cut_2"></span><span class="dot"></span><span class="p" data-p="8000"></span></div></div><div class="item"><div class="head"><span class="n" data-i="n_cut_3"></span><span class="dot"></span><span class="p" data-p="18000"></span></div><div class="d" data-i="d_cut_3"></div></div></div></section><section id="color" data-sec><div class="sec-h"><h2 data-i="sec_color"></h2><span class="en" data-i="tab_color"></span></div><p class="sec-note" data-i="snote_color"></p><div class="items"><div class="item"><div class="head"><span class="n" data-i="n_color_0"></span><span class="dot"></span><span class="p" data-p="90000"></span></div><div class="d" data-i="d_color_0"></div></div><div class="item"><div class="head"><span class="n" data-i="n_color_1"></span><span class="dot"></span><span class="p" data-p="60000"></span></div></div><div class="item"><div class="head"><span class="n" data-i="n_color_2"></span><span class="dot"></span><span class="p" data-p="110000"></span></div><div class="d" data-i="d_color_2"></div></div></div></section><section id="perm" data-sec><div class="sec-h"><h2 data-i="sec_perm"></h2><span class="en" data-i="tab_perm"></span></div><p class="sec-note" data-i="snote_perm"></p><div class="items"><div class="item"><div class="head"><span class="n" data-i="n_perm_0"></span><span class="dot"></span><span class="p" data-p="130000"></span></div><div class="d" data-i="d_perm_0"></div></div><div class="item"><div class="head"><span class="n" data-i="n_perm_1"></span><span class="dot"></span><span class="p" data-p="120000"></span></div></div><div class="item"><div class="head"><span class="n" data-i="n_perm_2"></span><span class="dot"></span><span class="p" data-p="50000"></span></div></div></div></section><section id="care" data-sec><div class="sec-h"><h2 data-i="sec_care"></h2><span class="en" data-i="tab_care"></span></div><p class="sec-note" data-i="snote_care"></p><div class="items"><div class="item"><div class="head"><span class="n" data-i="n_care_0"></span><span class="dot"></span><span class="p" data-p="70000"></span></div></div><div class="item"><div class="head"><span class="n" data-i="n_care_1"></span><span class="dot"></span><span class="p" data-p="45000"></span></div></div><div class="item"><div class="head"><span class="n" data-i="n_care_2"></span><span class="dot"></span><span class="p" data-p="25000"></span></div><div class="d" data-i="d_care_2"></div></div></div></section></main>
+
+  <p class="note" data-i="note"></p>
+
+  <footer>
+    <div class="mark" data-i="foot"></div>
+    <div class="disc">이 페이지는 영업용 샘플입니다 · 실제 가게가 아닙니다</div>
+  </footer>
+</div>
+
+<script>
+var T = {"name": {"ko": "해운대 살롱 보름", "en": "SALON BOREUM", "zh": "SALON BOREUM", "ja": "サロン・ボルム"}, "name_sub": {"ko": "HAIR SALON · HAEUNDAE", "en": "HAIR SALON · HAEUNDAE", "zh": "海云台 美发沙龙", "ja": "ヘアサロン · 海雲台"}, "tagline": {"ko": "차분하게, 오래 가는 머리", "en": "Quiet hair that keeps its shape", "zh": "自然、耐看、好打理", "ja": "落ち着いて、長く楽しめる髪"}, "hero_cap": {"ko": "해운대점", "en": "Haeundae", "zh": "海云台店", "ja": "海雲台店"}, "note": {"ko": "가격은 기장과 모발 상태에 따라 달라질 수 있습니다.", "en": "Prices may vary with hair length and condition.", "zh": "价格可能因长度和发质有所变动。", "ja": "価格は長さ・髪質により変わる場合があります。"}, "foot": {"ko": "샘플 페이지 · 탑신디", "en": "Sample page · Topsindi", "zh": "示例页面 · Topsindi", "ja": "サンプルページ · Topsindi"}, "badge": {"ko": "샘플", "en": "SAMPLE", "zh": "示例", "ja": "サンプル"}, "info0k": {"ko": "영업시간", "en": "Hours", "zh": "营业时间", "ja": "営業時間"}, "info0v": {"ko": "10:00 – 20:00", "en": "10:00 – 20:00", "zh": "10:00 – 20:00", "ja": "10:00 – 20:00"}, "info0s": {"ko": "일요일 10:00 – 18:00", "en": "Sunday 10:00 – 18:00", "zh": "周日 10:00 – 18:00", "ja": "日曜 10:00 – 18:00"}, "info1k": {"ko": "휴무", "en": "Closed", "zh": "休息日", "ja": "定休日"}, "info1v": {"ko": "매주 월요일", "en": "Mondays", "zh": "每周一", "ja": "毎週月曜日"}, "info1s": {"ko": "", "en": "", "zh": "", "ja": ""}, "info2k": {"ko": "오시는 길", "en": "Getting here", "zh": "交通", "ja": "アクセス"}, "info2v": {"ko": "해운대역 1번 출구 도보 5분", "en": "5 min from Haeundae Stn. exit 1", "zh": "海云台站1号出口步行5分钟", "ja": "海雲台駅1番出口から徒歩5分"}, "info2s": {"ko": "2층, 엘리베이터 있음", "en": "2F, lift available", "zh": "2楼，有电梯", "ja": "2階、エレベーターあり"}, "info3k": {"ko": "예약", "en": "Booking", "zh": "预约", "ja": "ご予約"}, "info3v": {"ko": "예약제로 운영합니다", "en": "By appointment", "zh": "实行预约制", "ja": "完全予約制"}, "info3s": {"ko": "전화 · 네이버 예약", "en": "Phone or Naver Booking", "zh": "电话 · Naver预约", "ja": "電話・Naver予約"}, "tab_cut": {"ko": "커트", "en": "Cut", "zh": "剪发", "ja": "カット"}, "sec_cut": {"ko": "커트", "en": "Cut", "zh": "剪发", "ja": "カット"}, "snote_cut": {"ko": "상담 후 두상과 모질에 맞춰 자릅니다", "en": "We consult first, then cut to your head shape", "zh": "先咨询，再按头型修剪", "ja": "カウンセリング後に骨格に合わせて"}, "n_cut_0": {"ko": "여성 커트", "en": "Women's Cut", "zh": "女士剪发", "ja": "レディースカット"}, "d_cut_0": {"ko": "", "en": "", "zh": "", "ja": ""}, "tag_cut_0": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_cut_1": {"ko": "남성 커트", "en": "Men's Cut", "zh": "男士剪发", "ja": "メンズカット"}, "d_cut_1": {"ko": "", "en": "", "zh": "", "ja": ""}, "tag_cut_1": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_cut_2": {"ko": "앞머리 정리", "en": "Fringe Trim", "zh": "修剪刘海", "ja": "前髪カット"}, "d_cut_2": {"ko": "", "en": "", "zh": "", "ja": ""}, "tag_cut_2": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_cut_3": {"ko": "아동 커트", "en": "Kids' Cut", "zh": "儿童剪发", "ja": "キッズカット"}, "d_cut_3": {"ko": "초등학생 이하", "en": "Primary school and under", "zh": "小学生及以下", "ja": "小学生以下"}, "tag_cut_3": {"ko": "", "en": "", "zh": "", "ja": ""}, "tab_color": {"ko": "컬러", "en": "Color", "zh": "染发", "ja": "カラー"}, "sec_color": {"ko": "컬러", "en": "Color", "zh": "染发", "ja": "カラー"}, "snote_color": {"ko": "기장과 모발 상태에 따라 금액이 달라집니다", "en": "Price varies with length and hair condition", "zh": "价格随长度与发质变化", "ja": "長さ・髪質により価格が変わります"}, "n_color_0": {"ko": "전체 염색", "en": "Full Color", "zh": "全头染", "ja": "全体カラー"}, "d_color_0": {"ko": "어깨 기장 기준, 긴 머리는 추가", "en": "Shoulder length; longer hair extra", "zh": "以肩长为准，长发另计", "ja": "肩丈まで、ロングは追加"}, "tag_color_0": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_color_1": {"ko": "뿌리 염색", "en": "Root Touch-up", "zh": "补染发根", "ja": "リタッチカラー"}, "d_color_1": {"ko": "", "en": "", "zh": "", "ja": ""}, "tag_color_1": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_color_2": {"ko": "애쉬 · 브라운", "en": "Ash & Brown Tone", "zh": "亚麻 · 棕色系", "ja": "アッシュ・ブラウン"}, "d_color_2": {"ko": "탈색 포함, 2시간 30분 정도", "en": "Includes lightening, about 2.5 hours", "zh": "含漂发，约2小时30分", "ja": "ブリーチ込み、約2時間30分"}, "tag_color_2": {"ko": "", "en": "", "zh": "", "ja": ""}, "tab_perm": {"ko": "펌", "en": "Perm", "zh": "烫发", "ja": "パーマ"}, "sec_perm": {"ko": "펌", "en": "Perm", "zh": "烫发", "ja": "パーマ"}, "snote_perm": {"ko": "손상도를 먼저 확인하고 약을 고릅니다", "en": "We check damage first, then choose the lotion", "zh": "先确认受损程度再选药水", "ja": "損傷具合を確認して薬剤を選びます"}, "n_perm_0": {"ko": "볼륨 매직", "en": "Volume Straight Perm", "zh": "蓬松离子烫", "ja": "ボリュームストレート"}, "d_perm_0": {"ko": "붙지 않고 자연스럽게 넘어가는 결", "en": "Straight but with natural movement", "zh": "不贴头皮，自然走向", "ja": "張り付かず自然な流れ"}, "tag_perm_0": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_perm_1": {"ko": "내추럴 컬", "en": "Natural Curl", "zh": "自然卷", "ja": "ナチュラルカール"}, "d_perm_1": {"ko": "", "en": "", "zh": "", "ja": ""}, "tag_perm_1": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_perm_2": {"ko": "남성 다운펌", "en": "Men's Down Perm", "zh": "男士服帖烫", "ja": "メンズダウンパーマ"}, "d_perm_2": {"ko": "", "en": "", "zh": "", "ja": ""}, "tag_perm_2": {"ko": "", "en": "", "zh": "", "ja": ""}, "tab_care": {"ko": "클리닉", "en": "Care", "zh": "护理", "ja": "ケア"}, "sec_care": {"ko": "클리닉 · 마무리", "en": "Treatment & Finish", "zh": "护理与造型", "ja": "トリートメント・仕上げ"}, "snote_care": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_care_0": {"ko": "단백질 클리닉", "en": "Protein Treatment", "zh": "蛋白质护理", "ja": "タンパク質トリートメント"}, "d_care_0": {"ko": "", "en": "", "zh": "", "ja": ""}, "tag_care_0": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_care_1": {"ko": "두피 스케일링", "en": "Scalp Scaling", "zh": "头皮护理", "ja": "頭皮スケーリング"}, "d_care_1": {"ko": "", "en": "", "zh": "", "ja": ""}, "tag_care_1": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_care_2": {"ko": "드라이", "en": "Blow Dry", "zh": "吹干造型", "ja": "ブロー"}, "d_care_2": {"ko": "커트 손님 15,000원", "en": "15,000 with a cut", "zh": "剪发客人15,000", "ja": "カットのお客様は15,000"}, "tag_care_2": {"ko": "", "en": "", "zh": "", "ja": ""}};
+
+(function(){
+  var langs = ["ko","en","zh","ja"];
+  var lang = sessionStorage.getItem("qr_lang") || "ko";
+  if (langs.indexOf(lang) < 0) lang = "ko";
+  var market = {ko:"시가", en:"Market price", zh:"时价", ja:"時価"};
+  function fmt(p){
+    if (p === "market") return market[lang];
+    var n = Number(p).toLocaleString("en-US");
+    return lang === "ko" ? n + "원" : "₩" + n;
+  }
+  function apply(){
+    document.documentElement.lang = (lang === "zh") ? "zh-Hans" : lang;
+    var els = document.querySelectorAll("[data-i]");
+    for (var i=0;i<els.length;i++){
+      var v = T[lang][els[i].getAttribute("data-i")];
+      if (v !== undefined && v !== null) els[i].textContent = v;
+    }
+    var ps = document.querySelectorAll("[data-p]");
+    for (var j=0;j<ps.length;j++) ps[j].textContent = fmt(ps[j].getAttribute("data-p"));
+    var ls = document.querySelectorAll("[data-tag]");
+    for (var k=0;k<ls.length;k++){
+      var tv = T[lang][ls[k].getAttribute("data-tag")];
+      if (tv !== undefined) ls[k].textContent = tv;
+    }
+    var bs = document.querySelectorAll(".lang button");
+    for (var b=0;b<bs.length;b++) bs[b].setAttribute("aria-pressed", String(bs[b].getAttribute("data-lang") === lang));
+  }
+  var bs = document.querySelectorAll(".lang button");
+  for (var b=0;b<bs.length;b++){
+    bs[b].addEventListener("click", function(){
+      lang = this.getAttribute("data-lang");
+      sessionStorage.setItem("qr_lang", lang);
+      apply();
+    });
+  }
+  apply();
+
+  /* 현재 보고 있는 섹션을 탭에 표시 */
+  var secs = [].slice.call(document.querySelectorAll("section[data-sec]"));
+  var tabs = [].slice.call(document.querySelectorAll(".tabs a"));
+  function spy(){
+    if (!secs.length) return;
+    var y = window.scrollY + 150, cur = secs[0].id;
+    for (var i=0;i<secs.length;i++){ if (secs[i].offsetTop <= y) cur = secs[i].id; }
+    for (var j=0;j<tabs.length;j++){
+      tabs[j].setAttribute("aria-current", tabs[j].getAttribute("href") === "#" + cur ? "true" : "false");
+    }
+  }
+  window.addEventListener("scroll", spy, {passive:true});
+  window.addEventListener("resize", spy);
+  spy();
+})();
+
+</script>
+</body>
+</html>

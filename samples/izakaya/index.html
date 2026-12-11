@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B111D">
+<title>해운대 등대 · 메뉴</title>
+<style>
+@font-face{font-family:'Pretendard';src:url('fonts/pretendard-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('fonts/pretendard-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Black Han Sans';src:url('fonts/blackhansans.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+
+:root{
+  --bg:#0B111D; --panel:#141D2E; --ink:#F4EFE4; --ink2:#98A4BA;
+  --amber:#F2B14A; --amber-d:#C9882B; --line:rgba(242,177,74,.18); --hair:rgba(244,239,228,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:17px;line-height:1.55;
+  padding-bottom:calc(20px + env(safe-area-inset-bottom));
+}
+h1,h2,p{margin:0}
+a{color:inherit}
+.thinbar{
+  background:var(--amber);color:#241703;text-align:center;
+  font-size:11px;letter-spacing:.2em;padding:7px 10px;font-weight:700;
+}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px}
+
+header.top{padding:0 20px;position:relative;overflow:hidden}
+header.top .beam{
+  position:absolute;inset:-40px -120px auto -40px;height:260px;pointer-events:none;
+  background:radial-gradient(60% 100% at 82% 0%, rgba(242,177,74,.30), rgba(242,177,74,0) 70%);
+}
+header.top .inner{max-width:520px;margin:0 auto;position:relative;padding:22px 0 0}
+.lang{display:flex;gap:6px;justify-content:flex-end}
+.lang button{
+  font:600 11.5px/1 Pretendard,sans-serif;letter-spacing:.06em;
+  border:1px solid var(--line);background:transparent;color:var(--ink2);
+  padding:7px 10px;border-radius:999px;cursor:pointer;
+}
+.lang button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#241703}
+.nameblock{text-align:center;padding:26px 0 0}
+.eyebrow{font-size:10.5px;letter-spacing:.34em;color:var(--amber);font-weight:700}
+h1{font-family:"Black Han Sans",Pretendard,sans-serif;font-weight:400;
+  font-size:clamp(34px,11vw,46px);line-height:1.1;letter-spacing:-.01em;color:#FFF7E8;margin:10px 0 0}
+.tagline{font-size:14px;color:var(--ink2);margin:10px 0 0;letter-spacing:.02em}
+.lighthair{width:40px;height:2px;background:var(--amber);margin:18px auto 0;opacity:.85}
+
+.photo{position:relative;margin:20px 0 0;border-radius:6px;overflow:hidden;
+  border:1px solid rgba(242,177,74,.22)}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,17,29,.15),rgba(11,17,29,.55))}
+.photo img{display:block;width:100%;height:min(56vw,290px);object-fit:cover}
+.photo .cap{position:absolute;left:14px;bottom:13px;z-index:2;font-size:11px;letter-spacing:.16em;
+  color:var(--amber);border-bottom:1px solid var(--amber);padding-bottom:3px}
+
+.info{margin:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.info .row{background:var(--panel);padding:13px 13px 14px;display:block}
+.info .ic{color:var(--amber);margin-bottom:6px}
+.info .ic svg{width:19px;height:19px;display:block}
+.info .k{font-size:11px;letter-spacing:.14em;color:var(--ink2);text-transform:uppercase}
+.info .v{font-size:14.5px;font-weight:700;line-height:1.4;margin-top:2px}
+.info .s{font-size:11.5px;color:var(--ink2);margin-top:2px;line-height:1.4}
+.info .s:empty{display:none}
+
+.tabs{position:sticky;top:0;z-index:30;display:flex;gap:22px;overflow-x:auto;
+  margin:22px -20px 0;padding:12px 20px;background:rgba(11,17,29,.96);
+  border-bottom:1px solid var(--hair);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;text-decoration:none;font-size:15px;font-weight:700;color:var(--ink2);
+  padding:2px 0 8px;border-bottom:2px solid transparent;display:flex;align-items:baseline;gap:5px}
+.tabs a b{font-size:9.5px;color:var(--amber-d);font-weight:700}
+.tabs a[aria-current="true"]{color:var(--amber);border-bottom-color:var(--amber)}
+
+.sections{padding-top:2px}
+section[data-sec]{scroll-margin-top:60px;padding-top:28px}
+.sec-h{display:flex;align-items:baseline;gap:10px;padding-bottom:9px;border-bottom:1px solid var(--hair)}
+.sec-h h2{font-family:"Black Han Sans",Pretendard,sans-serif;font-weight:400;
+  font-size:24px;color:#FFF7E8;letter-spacing:.01em}
+.sec-h .en{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-d)}
+.sec-note{font-size:12.5px;color:var(--ink2);margin:10px 0 0}
+.sec-note:empty{display:none}
+.items{margin-top:4px}
+.item{padding:14px 0;border-bottom:1px solid var(--hair)}
+.item:last-child{border-bottom:0}
+.item .head{display:flex;align-items:baseline;gap:7px}
+.item .n{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.item .dot{flex:1;border-bottom:1px dotted rgba(244,239,228,.28);transform:translateY(-4px);min-width:16px}
+.item .p{font-size:18px;font-weight:700;color:var(--amber);white-space:nowrap;font-variant-numeric:tabular-nums}
+.item .d{font-size:13px;color:var(--ink2);margin-top:5px}
+.tag{font-size:10.5px;letter-spacing:.06em;color:var(--amber);border:1px solid var(--line);
+  border-radius:3px;padding:1px 5px}
+.tag:empty{display:none}
+
+.note{margin:28px 0 0;padding:14px 16px;background:var(--panel);border-radius:6px;
+  border:1px solid var(--line);font-size:13px;color:#D9DEE9;text-align:center;line-height:1.55}
+footer{margin:28px 0 0;padding:22px 0 34px;border-top:1px solid var(--hair);text-align:center}
+footer .mark{font-size:12.5px;letter-spacing:.14em;color:var(--amber);font-weight:700}
+footer .disc{font-size:11px;color:var(--ink2);margin-top:7px}
+
+@media (min-width:820px){
+  .wrap{max-width:960px}
+  .photo img{height:340px}
+  .info{grid-template-columns:repeat(4,1fr)}
+  .sections{display:grid;grid-template-columns:1fr 1fr;column-gap:52px;align-items:start}
+  h1{font-size:52px}
+}
+
+</style>
+</head>
+<body class="">
+
+<div class="thinbar"><span data-i="badge"></span> &nbsp;·&nbsp; 탑신디 QR 스마트 메뉴</div>
+
+
+<header class="top"><div class="beam"></div><div class="inner">
+  <div class="lang" role="group" aria-label="Language"><button data-lang="ko" aria-pressed="true">한국어</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="zh" aria-pressed="false">中文</button><button data-lang="ja" aria-pressed="false">日本語</button></div>
+  <div class="nameblock">
+    <div class="eyebrow" data-i="name_sub"></div>
+    <h1 data-i="name"></h1>
+    <p class="tagline" data-i="tagline"></p>
+    <div class="lighthair"></div>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <div class="photo"><img src="hero.jpg" alt=""><span class="cap" data-i="hero_cap"></span></div>
+
+  <div class="info"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 2"/></svg></span><div class="tx"><div class="k" data-i="info0k"></div><div class="v" data-i="info0v"></div><div class="s" data-i="info0s"></div></div></div>
+<div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.4-5.6 6.4-10.4A6.4 6.4 0 0 0 5.6 10.6C5.6 15.4 12 21 12 21Z"/><circle cx="12" cy="10.4" r="2.1"/></svg></span><div class="tx"><div class="k" data-i="info1k"></div><div class="v" data-i="info1v"></div><div class="s" data-i="info1s"></div></div></div>
+<div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7.4 4.4v8.2h9.2V4.4"/><path d="M6.2 12.6h11.6v3.8H6.2z"/><path d="M9 16.4V21M15 16.4V21"/></svg></span><div class="tx"><div class="k" data-i="info2k"></div><div class="v" data-i="info2v"></div><div class="s" data-i="info2s"></div></div></div>
+<div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5.4"/><circle cx="12" cy="8" r=".95" fill="currentColor" stroke="none"/></svg></span><div class="tx"><div class="k" data-i="info3k"></div><div class="v" data-i="info3v"></div><div class="s" data-i="info3s"></div></div></div></div>
+
+  <nav class="tabs" aria-label="Menu sections"><a href="#anju"><b>01</b><span data-i="tab_anju"></span></a><a href="#gui"><b>02</b><span data-i="tab_gui"></span></a><a href="#siksa"><b>03</b><span data-i="tab_siksa"></span></a><a href="#sul"><b>04</b><span data-i="tab_sul"></span></a></nav>
+  <main class="sections"><section id="anju" data-sec><div class="sec-h"><h2 data-i="sec_anju"></h2><span class="en" data-i="tab_anju"></span></div><p class="sec-note" data-i="snote_anju"></p><div class="items"><div class="item"><div class="head"><span class="n" data-i="n_anju_0"></span><span class="tag" data-tag="tag_anju_0"></span><span class="dot"></span><span class="p" data-p="38000"></span></div><div class="d" data-i="d_anju_0"></div></div><div class="item"><div class="head"><span class="n" data-i="n_anju_1"></span><span class="dot"></span><span class="p" data-p="26000"></span></div><div class="d" data-i="d_anju_1"></div></div><div class="item"><div class="head"><span class="n" data-i="n_anju_2"></span><span class="dot"></span><span class="p" data-p="12000"></span></div><div class="d" data-i="d_anju_2"></div></div><div class="item"><div class="head"><span class="n" data-i="n_anju_3"></span><span class="dot"></span><span class="p" data-p="8000"></span></div></div></div></section><section id="gui" data-sec><div class="sec-h"><h2 data-i="sec_gui"></h2><span class="en" data-i="tab_gui"></span></div><p class="sec-note" data-i="snote_gui"></p><div class="items"><div class="item"><div class="head"><span class="n" data-i="n_gui_0"></span><span class="dot"></span><span class="p" data-p="22000"></span></div><div class="d" data-i="d_gui_0"></div></div><div class="item"><div class="head"><span class="n" data-i="n_gui_1"></span><span class="dot"></span><span class="p" data-p="18000"></span></div></div><div class="item"><div class="head"><span class="n" data-i="n_gui_2"></span><span class="dot"></span><span class="p" data-p="17000"></span></div></div><div class="item"><div class="head"><span class="n" data-i="n_gui_3"></span><span class="dot"></span><span class="p" data-p="7000"></span></div></div></div></section><section id="siksa" data-sec><div class="sec-h"><h2 data-i="sec_siksa"></h2><span class="en" data-i="tab_siksa"></span></div><p class="sec-note" data-i="snote_siksa"></p><div class="items"><div class="item"><div class="head"><span class="n" data-i="n_siksa_0"></span><span class="dot"></span><span class="p" data-p="11000"></span></div><div class="d" data-i="d_siksa_0"></div></div><div class="item"><div class="head"><span class="n" data-i="n_siksa_1"></span><span class="dot"></span><span class="p" data-p="6000"></span></div></div><div class="item"><div class="head"><span class="n" data-i="n_siksa_2"></span><span class="dot"></span><span class="p" data-p="12000"></span></div></div></div></section><section id="sul" data-sec><div class="sec-h"><h2 data-i="sec_sul"></h2><span class="en" data-i="tab_sul"></span></div><p class="sec-note" data-i="snote_sul"></p><div class="items"><div class="item"><div class="head"><span class="n" data-i="n_sul_0"></span><span class="dot"></span><span class="p" data-p="6000"></span></div><div class="d" data-i="d_sul_0"></div></div><div class="item"><div class="head"><span class="n" data-i="n_sul_1"></span><span class="dot"></span><span class="p" data-p="8000"></span></div></div><div class="item"><div class="head"><span class="n" data-i="n_sul_2"></span><span class="dot"></span><span class="p" data-p="7000"></span></div><div class="d" data-i="d_sul_2"></div></div><div class="item"><div class="head"><span class="n" data-i="n_sul_3"></span><span class="dot"></span><span class="p" data-p="5000"></span></div></div><div class="item"><div class="head"><span class="n" data-i="n_sul_4"></span><span class="dot"></span><span class="p" data-p="6000"></span></div><div class="d" data-i="d_sul_4"></div></div></div></section></main>
+
+  <p class="note" data-i="note"></p>
+
+  <footer>
+    <div class="mark" data-i="foot"></div>
+    <div class="disc">이 페이지는 영업용 샘플입니다 · 실제 가게가 아닙니다</div>
+  </footer>
+</div>
+
+<script>
+var T = {"name": {"ko": "해운대 등대", "en": "Haeundae Deungdae", "zh": "海云台 灯塔", "ja": "海雲台 灯台"}, "name_sub": {"ko": "이자카야 · 사케 · 하이볼", "en": "IZAKAYA · SAKE · HIGHBALL", "zh": "居酒屋 · 清酒 · 嗨棒", "ja": "居酒屋・日本酒・ハイボール"}, "tagline": {"ko": "불빛 하나, 잔 하나", "en": "One light, one glass", "zh": "一盏灯，一杯酒", "ja": "灯りひとつ、グラスひとつ"}, "hero_cap": {"ko": "오늘의 숯불", "en": "Today's charcoal", "zh": "今日炭火", "ja": "本日の炭火"}, "note": {"ko": "1인 1주문 부탁드립니다. 자리 이동은 직원에게 말씀해 주세요.", "en": "Please order at least one item per person. Ask staff before moving seats.", "zh": "每位请至少点一份。换座位请告知店员。", "ja": "お一人様1品以上のご注文をお願いします。席の移動はスタッフへ。"}, "foot": {"ko": "샘플 페이지 · 탑신디", "en": "Sample page · Topsindi", "zh": "示例页面 · Topsindi", "ja": "サンプルページ · Topsindi"}, "badge": {"ko": "샘플", "en": "SAMPLE", "zh": "示例", "ja": "サンプル"}, "info0k": {"ko": "영업시간", "en": "Hours", "zh": "营业时间", "ja": "営業時間"}, "info0v": {"ko": "18:00 – 02:00", "en": "18:00 – 02:00", "zh": "18:00 – 02:00", "ja": "18:00 – 02:00"}, "info0s": {"ko": "라스트오더 01:30", "en": "Last order 01:30", "zh": "最后点单 01:30", "ja": "ラストオーダー 01:30"}, "info1k": {"ko": "오시는 길", "en": "Getting here", "zh": "交通", "ja": "アクセス"}, "info1v": {"ko": "해운대역 5번 출구 도보 3분", "en": "3 min from Haeundae Stn. exit 5", "zh": "海云台站5号出口步行3分钟", "ja": "海雲台駅5番出口から徒歩3分"}, "info1s": {"ko": "구남로 2층", "en": "2F, Gunam-ro", "zh": "龟南路2楼", "ja": "亀南路2階"}, "info2k": {"ko": "좌석", "en": "Seats", "zh": "座位", "ja": "席"}, "info2v": {"ko": "카운터 8석 · 테이블 4", "en": "8 counter seats · 4 tables", "zh": "吧台8席 · 桌位4", "ja": "カウンター8席・テーブル4"}, "info2s": {"ko": "2층 단체석 예약 가능", "en": "Group seats upstairs", "zh": "2楼可预约团体座", "ja": "2階の団体席は予約可"}, "info3k": {"ko": "이용 안내", "en": "House rules", "zh": "用餐须知", "ja": "ご利用案内"}, "info3v": {"ko": "1인 1주문", "en": "One order per person", "zh": "每人至少点一份", "ja": "お一人様1品以上"}, "info3s": {"ko": "콜은 테이블 벨로", "en": "Call us with the table bell", "zh": "需要服务请按桌铃", "ja": "呼び出しはテーブルベルで"}, "tab_anju": {"ko": "안주", "en": "Small plates", "zh": "下酒菜", "ja": "あて"}, "sec_anju": {"ko": "안주", "en": "Small Plates", "zh": "下酒菜", "ja": "あて"}, "snote_anju": {"ko": "술이 먼저 나옵니다. 안주는 순서대로", "en": "Drinks come first; plates follow", "zh": "酒先上，菜按顺序上", "ja": "お酒が先、料理は順番に"}, "n_anju_0": {"ko": "모둠 사시미", "en": "Sashimi Platter", "zh": "生鱼片拼盘", "ja": "刺身盛り合わせ"}, "d_anju_0": {"ko": "다섯 가지, 그날 들어온 생선", "en": "Five kinds, whatever came in that day", "zh": "五种，当日鲜鱼", "ja": "5種、その日の魚"}, "tag_anju_0": {"ko": "2인", "en": "for 2", "zh": "2人份", "ja": "2人前"}, "n_anju_1": {"ko": "숯불 모둠꼬치", "en": "Charcoal Skewers", "zh": "炭火串烧拼盘", "ja": "炭火串盛り合わせ"}, "d_anju_1": {"ko": "닭다리살·닭껍질·소고기·새송이 등 8종", "en": "Eight kinds: thigh, skin, beef, mushroom and more", "zh": "鸡腿肉、鸡皮、牛肉、杏鲍菇等8种", "ja": "もも・皮・牛肉・しいたけなど8種"}, "tag_anju_1": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_anju_2": {"ko": "명란 버터구이", "en": "Butter Grilled Pollack Roe", "zh": "黄油烤明太子", "ja": "明太子のバター焼き"}, "d_anju_2": {"ko": "김에 싸 먹는 게 제일 맛있습니다", "en": "Best wrapped in seaweed", "zh": "用紫菜包着吃最好", "ja": "海苔で巻くのが一番"}, "tag_anju_2": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_anju_3": {"ko": "마늘 튀김", "en": "Fried Garlic", "zh": "炸蒜", "ja": "にんにくの揚げ物"}, "d_anju_3": {"ko": "", "en": "", "zh": "", "ja": ""}, "tag_anju_3": {"ko": "", "en": "", "zh": "", "ja": ""}, "tab_gui": {"ko": "구이", "en": "Grilled", "zh": "烧烤", "ja": "焼き物"}, "sec_gui": {"ko": "구이", "en": "Grilled", "zh": "烧烤", "ja": "焼き物"}, "snote_gui": {"ko": "숯불에 천천히 굽습니다", "en": "Grilled slowly over charcoal", "zh": "炭火慢烤", "ja": "炭火でゆっくり"}, "n_gui_0": {"ko": "삼겹 숯불구이", "en": "Charcoal Pork Belly", "zh": "炭火五花肉", "ja": "豚バラ炭火焼き"}, "d_gui_0": {"ko": "겉은 바삭, 속은 촉촉하게", "en": "Crisp outside, soft inside", "zh": "外脆内嫩", "ja": "外は香ばしく中はしっとり"}, "tag_gui_0": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_gui_1": {"ko": "오징어 통구이", "en": "Whole Grilled Squid", "zh": "整只烤鱿鱼", "ja": "いか姿焼き"}, "d_gui_1": {"ko": "", "en": "", "zh": "", "ja": ""}, "tag_gui_1": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_gui_2": {"ko": "가리비 버터구이", "en": "Butter Grilled Scallops", "zh": "黄油烤扇贝", "ja": "帆立のバター焼き"}, "d_gui_2": {"ko": "", "en": "", "zh": "", "ja": ""}, "tag_gui_2": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_gui_3": {"ko": "은행 구이", "en": "Grilled Ginkgo Nuts", "zh": "烤白果", "ja": "銀杏焼き"}, "d_gui_3": {"ko": "", "en": "", "zh": "", "ja": ""}, "tag_gui_3": {"ko": "", "en": "", "zh": "", "ja": ""}, "tab_siksa": {"ko": "식사", "en": "Rice", "zh": "主食", "ja": "締め"}, "sec_siksa": {"ko": "식사", "en": "Rice & Noodles", "zh": "主食", "ja": "締め"}, "snote_siksa": {"ko": "마지막 한 잔과 함께", "en": "For the last round", "zh": "配最后一杯", "ja": "最後の一杯とともに"}, "n_siksa_0": {"ko": "등대 라멘", "en": "Deungdae Ramen", "zh": "灯塔拉面", "ja": "灯台ラーメン"}, "d_siksa_0": {"ko": "닭 육수에 간장, 반숙 계란", "en": "Chicken broth, soy, soft-boiled egg", "zh": "鸡汤酱油，溏心蛋", "ja": "鶏だし醤油、半熟卵"}, "tag_siksa_0": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_siksa_1": {"ko": "명란 주먹밥", "en": "Pollack Roe Rice Ball", "zh": "明太子饭团", "ja": "明太子おにぎり"}, "d_siksa_1": {"ko": "", "en": "", "zh": "", "ja": ""}, "tag_siksa_1": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_siksa_2": {"ko": "오뎅탕", "en": "Oden Soup", "zh": "关东煮汤", "ja": "おでん汁"}, "d_siksa_2": {"ko": "", "en": "", "zh": "", "ja": ""}, "tag_siksa_2": {"ko": "", "en": "", "zh": "", "ja": ""}, "tab_sul": {"ko": "술", "en": "Drinks", "zh": "酒水", "ja": "お酒"}, "sec_sul": {"ko": "술", "en": "Drinks", "zh": "酒水", "ja": "お酒"}, "snote_sul": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_sul_0": {"ko": "생맥주", "en": "Draft Beer", "zh": "生啤", "ja": "生ビール"}, "d_sul_0": {"ko": "500cc · 차게", "en": "500cc, well chilled", "zh": "500cc · 冰镇", "ja": "500cc・よく冷えた"}, "tag_sul_0": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_sul_1": {"ko": "유자 하이볼", "en": "Citron Highball", "zh": "柚子嗨棒", "ja": "ゆずハイボール"}, "d_sul_1": {"ko": "", "en": "", "zh": "", "ja": ""}, "tag_sul_1": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_sul_2": {"ko": "사케", "en": "Sake", "zh": "清酒", "ja": "日本酒"}, "d_sul_2": {"ko": "1홉 · 준마이", "en": "1 go, junmai", "zh": "1合 · 纯米", "ja": "1合・純米"}, "tag_sul_2": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_sul_3": {"ko": "소주", "en": "Soju", "zh": "烧酒", "ja": "焼酎"}, "d_sul_3": {"ko": "", "en": "", "zh": "", "ja": ""}, "tag_sul_3": {"ko": "", "en": "", "zh": "", "ja": ""}, "n_sul_4": {"ko": "매실주", "en": "Plum Wine", "zh": "梅酒", "ja": "梅酒"}, "d_sul_4": {"ko": "잔 · 얼음 따로", "en": "Glass, ice on the side", "zh": "一杯 · 冰块另给", "ja": "グラス・氷は別"}, "tag_sul_4": {"ko": "", "en": "", "zh": "", "ja": ""}};
+
+(function(){
+  var langs = ["ko","en","zh","ja"];
+  var lang = sessionStorage.getItem("qr_lang") || "ko";
+  if (langs.indexOf(lang) < 0) lang = "ko";
+  var market = {ko:"시가", en:"Market price", zh:"时价", ja:"時価"};
+  function fmt(p){
+    if (p === "market") return market[lang];
+    var n = Number(p).toLocaleString("en-US");
+    return lang === "ko" ? n + "원" : "₩" + n;
+  }
+  function apply(){
+    document.documentElement.lang = (lang === "zh") ? "zh-Hans" : lang;
+    var els = document.querySelectorAll("[data-i]");
+    for (var i=0;i<els.length;i++){
+      var v = T[lang][els[i].getAttribute("data-i")];
+      if (v !== undefined && v !== null) els[i].textContent = v;
+    }
+    var ps = document.querySelectorAll("[data-p]");
+    for (var j=0;j<ps.length;j++) ps[j].textContent = fmt(ps[j].getAttribute("data-p"));
+    var ls = document.querySelectorAll("[data-tag]");
+    for (var k=0;k<ls.length;k++){
+      var tv = T[lang][ls[k].getAttribute("data-tag")];
+      if (tv !== undefined) ls[k].textContent = tv;
+    }
+    var bs = document.querySelectorAll(".lang button");
+    for (var b=0;b<bs.length;b++) bs[b].setAttribute("aria-pressed", String(bs[b].getAttribute("data-lang") === lang));
+  }
+  var bs = document.querySelectorAll(".lang button");
+  for (var b=0;b<bs.length;b++){
+    bs[b].addEventListener("click", function(){
+      lang = this.getAttribute("data-lang");
+      sessionStorage.setItem("qr_lang", lang);
+      apply();
+    });
+  }
+  apply();
+
+  /* 현재 보고 있는 섹션을 탭에 표시 */
+  var secs = [].slice.call(document.querySelectorAll("section[data-sec]"));
+  var tabs = [].slice.call(document.querySelectorAll(".tabs a"));
+  function spy(){
+    if (!secs.length) return;
+    var y = window.scrollY + 150, cur = secs[0].id;
+    for (var i=0;i<secs.length;i++){ if (secs[i].offsetTop <= y) cur = secs[i].id; }
+    for (var j=0;j<tabs.length;j++){
+      tabs[j].setAttribute("aria-current", tabs[j].getAttribute("href") === "#" + cur ? "true" : "false");
+    }
+  }
+  window.addEventListener("scroll", spy, {passive:true});
+  window.addEventListener("resize", spy);
+  spy();
+})();
+
+</script>
+</body>
+</html>

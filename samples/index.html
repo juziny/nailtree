@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#10305f">
+<title>탑신디 · QR 스마트 메뉴 샘플</title>
+<style>
+  :root{--navy:#10305f;--blue:#2b5aa8;--gold:#e0a500;--ink:#16233a;--gray:#5a6575;--line:#e2e7f0;--paper:#f6f8fc}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:17px;line-height:1.6;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+  .wrap{max-width:560px;margin:0 auto;padding:0 20px}
+  .bar{background:var(--navy);color:#fff;text-align:center;font-size:11.5px;letter-spacing:.18em;padding:8px 10px;font-weight:600}
+  header{padding:26px 0 0;text-align:center}
+  .brand{font-size:13px;font-weight:800;color:var(--navy);letter-spacing:.28em}
+  .rule{width:44px;height:2px;background:var(--gold);margin:14px auto 0}
+  h1{font-size:clamp(24px,7.4vw,30px);line-height:1.32;font-weight:800;color:var(--navy);margin:14px 0 0;letter-spacing:-.02em}
+  .lead{font-size:14.5px;color:var(--gray);margin:12px 0 0}
+  .cards{margin:24px 0 0;display:grid;gap:14px}
+  a.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(16,48,95,.06)}
+  a.card img{display:block;width:100%;height:150px;object-fit:cover}
+  .body{padding:13px 16px 15px}
+  .kind{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:800}
+  .nm{font-size:18.5px;font-weight:800;color:var(--navy);margin-top:3px}
+  .sub{font-size:13px;color:var(--gray);margin-top:2px}
+  .go{font-size:13px;font-weight:700;color:var(--blue);margin-top:9px}
+  footer{margin:30px 0 0;padding:20px 0 0;border-top:1px solid var(--line);text-align:center;
+    font-size:12px;color:var(--gray)}
+  footer b{color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="bar">샘플 · SAMPLE</div>
+<div class="wrap">
+  <header>
+    <div class="brand">탑신디 &nbsp;TOPSINDI</div>
+    <div class="rule"></div>
+    <h1>QR 스마트 메뉴<br>샘플 세 곳</h1>
+    <p class="lead">업종을 눌러 실제로 열리는 메뉴판을 확인해 보세요.<br>사진과 메뉴 구성은 모두 가게에 맞게 바뀝니다.</p>
+  </header>
+
+  <div class="cards">
+    <a class="card" href="./mulgil/">
+      <img src="./mulgil/hero.jpg" alt="">
+      <div class="body">
+        <div class="kind">식당 · 한식</div>
+        <div class="nm">해운대 물결</div>
+        <div class="sub">해산물 · 4개 언어 · 대표 메뉴 13가지</div>
+        <div class="go">메뉴판 열어 보기 →</div>
+      </div>
+    </a>
+    <a class="card" href="./salon/">
+      <img src="./salon/hero.jpg" alt="">
+      <div class="body">
+        <div class="kind">미용실 · 헤어</div>
+        <div class="nm">해운대 살롱 보름</div>
+        <div class="sub">커트 · 컬러 · 펌 가격표 · 4개 언어</div>
+        <div class="go">가격표 열어 보기 →</div>
+      </div>
+    </a>
+    <a class="card" href="./izakaya/">
+      <img src="./izakaya/hero.jpg" alt="">
+      <div class="body">
+        <div class="kind">술집 · 이자카야</div>
+        <div class="nm">해운대 등대</div>
+        <div class="sub">안주 · 구이 · 술 · 4개 언어</div>
+        <div class="go">메뉴판 열어 보기 →</div>
+      </div>
+    </a>
+  </div>
+
+  <footer>
+    <b>샘플 페이지 · 탑신디</b><br>
+    실제 가게가 아닙니다. QR 메뉴판 제작 문의는 탑신디로.
+  </footer>
+</div>
+</body>
+</html>
