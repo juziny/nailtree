@@ -102,6 +102,10 @@ footer .more a{color:var(--blue);font-weight:700;text-decoration:none}
   .phone{width:220px}
 }
 </style>
+<script>
+/* 미리보기는 항상 한국어로 (같은 탭의 언어 설정 공유 방지) */
+try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","ko"); }catch(e){}
+</script>
 </head>
 <body>
 
@@ -140,7 +144,7 @@ footer .more a{color:var(--blue);font-weight:700;text-decoration:none}
     <!-- 2 -->
     <article class="card">
       <div class="kind"><span class="badge sample">샘플</span><span class="badge type">미용실 · 헤어</span></div>
-      <div class="phone"><div class="screen"><iframe src="./happyus/" title="해피어스헤어 샘플 미리보기" loading="lazy" tabindex="-1"></iframe></div></div>
+      <div class="phone"><div class="screen"><iframe src="./happyus/" title="해피어스헤어 샘플 미리보기" loading="lazy" tabindex="-1" sandbox="allow-scripts"></iframe></div></div>
       <div>
         <h2>해피어스헤어</h2>
         <p class="desc">해운대역 푸르지오 더원 상가동 209호. 2025년 8월에 문을 연 미용실을 모델로 만든 샘플입니다.</p>
@@ -159,7 +163,7 @@ footer .more a{color:var(--blue);font-weight:700;text-decoration:none}
     <!-- 3 -->
     <article class="card">
       <div class="kind"><span class="badge sample">샘플</span><span class="badge type">식당 · 양꼬치</span></div>
-      <div class="phone"><div class="screen"><iframe src="./yangkochi/" title="해운대양꼬치 샘플 미리보기" loading="lazy" tabindex="-1"></iframe></div></div>
+      <div class="phone"><div class="screen"><iframe src="./yangkochi/" title="해운대양꼬치 샘플 미리보기" loading="lazy" tabindex="-1" sandbox="allow-scripts"></iframe></div></div>
       <div>
         <h2>해운대양꼬치 &amp; 마라훠꿔</h2>
         <p class="desc">해운대역 5번 출구 1~2분, 2층. 실제 가게 사진과 메뉴로 만든 샘플입니다.</p>

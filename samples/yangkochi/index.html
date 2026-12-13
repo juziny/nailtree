@@ -50,7 +50,7 @@ h1 .amp{color:var(--fire)}
 .cta .map{background:rgba(255,255,255,.1);border:1px solid var(--line);color:#fff}
 
 .photo{position:relative;margin:20px -20px 0;overflow:hidden}
-.photo img{display:block;width:100%;height:min(72vw,400px);object-fit:cover;object-position:50% 42%}
+.photo img{display:block;width:100%;height:min(58vw,360px);object-fit:cover;object-position:50% 50%}
 .photo .cap{position:absolute;left:0;right:0;bottom:0;font-size:12px;color:#dbe6f5;
   padding:30px 18px 10px;background:linear-gradient(to top,rgba(7,20,38,.92),rgba(7,20,38,0))}
 
@@ -188,7 +188,7 @@ footer .src{font-size:11.5px;color:#7f94ad;margin:10px 0 0;line-height:1.55}
   </header>
 
   <div class="photo">
-    <img src="photos/storefront.jpg" alt="해운대양꼬치 &amp; 마라훠꿔 가게 외관">
+    <img src="photos/storefront-hero.jpg" alt="해운대양꼬치 &amp; 마라훠꿔 가게 외관">
     <span class="cap" data-i="heroCap">가게 외관 · 해운대역 5번 출구 앞 2층</span>
   </div>
 
@@ -482,9 +482,11 @@ var MENU = [
   function spy(){
     var secs = [].slice.call(document.querySelectorAll("section[data-sec]"));
     if(!secs.length || !tabs.length) return;
-    var y = window.scrollY + 140, cur = tabs[0].getAttribute("href");
+    var y = window.scrollY + 140, cur = null;
     for(var i=0;i<secs.length;i++){ if(secs[i].offsetTop <= y) cur = "#" + secs[i].id; }
-    for(var j=0;j<tabs.length;j++) tabs[j].setAttribute("aria-current", tabs[j].getAttribute("href") === cur ? "true" : "false");
+    var last = secs[secs.length-1];
+    if(y > last.offsetTop + last.offsetHeight - 120) cur = null;
+    for(var j=0;j<tabs.length;j++) tabs[j].setAttribute("aria-current", (cur && tabs[j].getAttribute("href") === cur) ? "true" : "false");
   }
   window.addEventListener("scroll", spy, {passive:true});
   window.addEventListener("resize", spy);
