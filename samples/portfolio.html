@@ -5,7 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0e2b52">
-<title>탑신디 · 소상공인·자영업자 QR 모바일 가게 안내판 제작 포트폴리오</title>
+<title>탑신디 · 소상공인·자영업자 QR 모바일 가게 페이지 제작</title>
+<meta name="description" content="가격 묻는 전화, 외국인 손님 응대를 QR 한 장이 대신합니다. 해운대 네일숍 실제 납품 사례와 업종별 샘플, 제작 혜택과 상담 안내.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="탑신디">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="가격 묻는 전화, 외국인 손님 응대 — QR 한 장이 대신합니다 | 탑신디">
+<meta property="og:description" content="소상공인·자영업자를 위한 QR 모바일 가게 페이지 제작. 해운대 네일숍 실제 납품 · 한국어/English/中文/日本語 · 앱 설치 없이 바로 열립니다.">
+<meta property="og:url" content="https://juziny.github.io/nailtree/samples/portfolio.html">
+<meta property="og:image" content="https://juziny.github.io/nailtree/samples/img/store-qr-entrance.jpg">
+<meta property="og:image:alt" content="가게 입구에 붙은 QR 안내판">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:'Pretendard';src:url('happyus/fonts/pretendard-400.woff2') format('woff2'),url('happyus/fonts/pretendard-400.woff') format('woff'),url('happyus/fonts/pretendard-400.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Pretendard';src:url('happyus/fonts/pretendard-600.woff2') format('woff2'),url('happyus/fonts/pretendard-600.woff') format('woff'),url('happyus/fonts/pretendard-600.ttf') format('truetype');font-weight:500 800;font-style:normal;font-display:swap}
@@ -16,27 +26,34 @@
   --sky:#e4eefa; --ink:#12233b; --muted:#5c7089; --line:#d8e4f3; --gold:#c9a227;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
 body{
   margin:0;background:var(--paper);color:var(--ink);
   font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  font-size:18px;line-height:1.65;word-break:keep-all;
+  font-size:18px;line-height:1.78;word-break:keep-all;overflow-wrap:break-word;
+  overflow-x:hidden;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
 }
 h1,h2,h3,p,ul{margin:0}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid var(--blue-l);outline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue-l);outline-offset:3px}
 .topbar{background:var(--navy);color:#eaf2ff;text-align:center;font-size:12px;letter-spacing:.06em;line-height:1.5;padding:8px 12px;font-weight:600}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 
 header.top{padding:34px 0 0;text-align:center}
-.brand{font-family:Marcellus,serif;font-size:13px;letter-spacing:.3em;color:var(--blue);font-weight:600}
-h1{font-size:clamp(22px,6.4vw,42px);line-height:1.22;font-weight:800;color:var(--navy);letter-spacing:-.035em;margin:14px 0 0}
-.lead{font-size:17px;color:#41556f;margin:14px auto 0;max-width:600px}
+.brand{font-size:12.5px;letter-spacing:.01em;line-height:1.5;color:var(--blue);font-weight:600}
+.brand .en{font-family:Marcellus,serif;letter-spacing:.14em}
+.kicker{display:inline-block;margin:16px 0 0;font-size:14.5px;line-height:1.5;font-weight:800;color:var(--navy);
+  background:var(--sky);border:1px solid #cfe0f5;border-radius:999px;padding:7px 14px;letter-spacing:-.01em}
+h1{font-size:clamp(23px,6.4vw,42px);line-height:1.4;font-weight:800;color:var(--navy);letter-spacing:-.035em;margin:16px 0 0}
+h1 .hl{color:var(--blue);display:inline-block}
+.lead{font-size:17px;line-height:1.8;color:#41556f;margin:16px auto 0;max-width:640px}
 .promise{display:flex;gap:8px;list-style:none;padding:0;margin:20px 0 0;justify-content:center;flex-wrap:wrap}
-.promise li{font-size:15px;font-weight:700;color:var(--navy);background:var(--sky);border-radius:10px;padding:9px 13px}
+.promise li{font-size:15px;line-height:1.4;font-weight:700;color:var(--navy);background:var(--sky);border-radius:10px;padding:9px 13px}
 .promise li::before{content:"✓ ";color:var(--blue)}
 
-.cards{display:grid;gap:22px;margin:34px 0 0;grid-template-columns:1fr}
+.cards-note{text-align:center;font-size:13.5px;line-height:1.6;color:var(--muted);margin:24px 0 0}
+.cards{display:grid;gap:22px;margin:14px 0 0;grid-template-columns:1fr}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;
   box-shadow:0 10px 30px rgba(16,48,95,.07);display:flex;flex-direction:column;gap:16px}
 .card .kind{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -46,20 +63,20 @@ h1{font-size:clamp(22px,6.4vw,42px);line-height:1.22;font-weight:800;color:var(-
 .badge.type{background:var(--sky);color:var(--blue)}
 
 /* phone mockup */
-.phone{width:254px;margin:0 auto;background:var(--navy);border-radius:36px;padding:10px 10px 14px;
+.phone{width:254px;max-width:100%;margin:0 auto;background:var(--navy);border-radius:36px;padding:10px 10px 14px;
   box-shadow:0 18px 40px rgba(9,30,60,.22);position:relative}
 .phone::before{content:"";position:absolute;top:16px;left:50%;transform:translateX(-50%);
   width:64px;height:6px;border-radius:99px;background:rgba(255,255,255,.35);z-index:2}
-.screen{width:234px;height:468px;border-radius:26px;overflow:hidden;background:#fff;position:relative}
+.screen{width:234px;max-width:100%;height:468px;border-radius:26px;overflow:hidden;background:#fff;position:relative}
 .screen iframe{width:390px;height:780px;border:0;transform:scale(.6);transform-origin:top left;pointer-events:none}
 .screen .fallback{position:absolute;inset:auto 0 0 0;font-size:11px;text-align:center;background:rgba(255,255,255,.92);
   color:var(--muted);padding:4px}
 
-.card h2{font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
-.card .desc{font-size:15px;color:#41556f;margin-top:8px}
+.card h2{font-size:22px;line-height:1.4;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.card .desc{font-size:15px;line-height:1.75;color:#41556f;margin-top:8px}
 .card .facts{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:5px}
-.card .facts li{font-size:14px;color:var(--muted);padding-left:16px;position:relative}
-.card .facts li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--blue-l)}
+.card .facts li{font-size:14px;line-height:1.7;color:var(--muted);padding-left:16px;position:relative}
+.card .facts li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--blue-l)}
 .card .facts li b{color:var(--ink);font-weight:700}
 .card .actions{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
 .btn{display:inline-block;text-decoration:none;text-align:center;font-size:15.5px;font-weight:800;
@@ -67,23 +84,29 @@ h1{font-size:clamp(22px,6.4vw,42px);line-height:1.22;font-weight:800;color:var(-
 .btn.main{background:var(--blue);color:#fff}
 .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--navy)}
 .qrbox{display:flex;gap:12px;align-items:center;border:1px dashed #b9cbe4;border-radius:14px;padding:12px;background:#fbfdff}
-.qrbox img{width:88px;height:88px;display:block;border-radius:6px;background:#fff}
-.qrbox div{font-size:13px;color:var(--muted);line-height:1.5}
+.qrbox img{width:88px;height:88px;display:block;border-radius:6px;background:#fff;flex:0 0 auto}
+.qrbox div{font-size:13px;color:var(--muted);line-height:1.6}
 .qrbox b{display:block;font-size:14.5px;color:var(--navy);margin-bottom:3px}
 
 section.block{margin:44px 0 0}
-.sec-h{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--navy);padding-bottom:10px}
-.sec-h h2{font-size:23px;font-weight:800;color:var(--navy)}
+.sec-h{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--navy);padding-bottom:10px;flex-wrap:wrap}
+.sec-h h2{font-size:23px;line-height:1.4;font-weight:800;color:var(--navy)}
 .sec-h .en{font-family:Marcellus,serif;font-size:11px;letter-spacing:.24em;color:var(--blue-l)}
 .grid2{display:grid;gap:12px;margin-top:16px;grid-template-columns:1fr}
 .item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px}
 .item b{display:block;font-size:16px;color:var(--navy);font-weight:800}
-.item span{display:block;font-size:14px;color:var(--muted);margin-top:3px;line-height:1.55}
+.item span{display:block;font-size:14px;color:var(--muted);margin-top:3px;line-height:1.7}
+
 .steps{counter-reset:s;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
-.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 48px;position:relative;font-size:15.5px}
-.steps li::before{content:counter(s);position:absolute;left:14px;top:13px;width:24px;height:24px;border-radius:50%;
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px 14px 48px;position:relative;font-size:15.5px;line-height:1.7}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:24px;height:24px;border-radius:50%;
   background:var(--navy);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .steps li b{color:var(--navy)}
+.steps li em{font-style:normal;display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.hand-note{margin:14px 0 0;background:var(--sky);border-left:4px solid var(--blue);border-radius:0 14px 14px 0;
+  padding:15px 17px;font-size:16.5px;line-height:1.7;font-weight:800;color:var(--navy)}
+.hand-note span{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin-top:4px}
 
 /* in-store examples */
 .shots{display:grid;gap:14px;margin-top:16px;grid-template-columns:1fr}
@@ -92,7 +115,7 @@ section.block{margin:44px 0 0}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 45%;background:#e8eef7}
 .shot .cap{padding:13px 15px 15px}
 .shot .cap b{display:block;font-size:16.5px;color:var(--navy);font-weight:800;letter-spacing:-.01em}
-.shot .cap span{display:block;font-size:14px;color:var(--muted);margin-top:5px;line-height:1.55}
+.shot .cap span{display:block;font-size:14px;color:var(--muted);margin-top:5px;line-height:1.7}
 .shot .cap em{display:inline-block;font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.06em;
   color:var(--blue);background:var(--sky);border-radius:999px;padding:3px 8px;margin-bottom:7px}
 
@@ -104,21 +127,68 @@ section.block{margin:44px 0 0}
   background:radial-gradient(circle,rgba(201,162,39,.28),rgba(201,162,39,0) 70%)}
 .free .tag{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.14em;color:#0e2b52;
   background:var(--gold);border-radius:999px;padding:5px 11px}
-.free h2{font-size:clamp(21px,4.6vw,26px);line-height:1.32;font-weight:800;color:#fff;margin:12px 0 0;letter-spacing:-.02em}
+.free h2{font-size:clamp(20px,4.6vw,26px);line-height:1.45;font-weight:800;color:#fff;margin:12px 0 0;letter-spacing:-.02em}
 .free h2 .hl{color:#ffd86b}
 .free ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
 .free li{position:relative;padding:13px 15px 13px 44px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
-  border-radius:14px;font-size:15.5px;line-height:1.55;font-weight:600}
-.free li::before{content:"✓";position:absolute;left:14px;top:12px;width:20px;height:20px;border-radius:50%;
+  border-radius:14px;font-size:15.5px;line-height:1.7;font-weight:600}
+.free li::before{content:"✓";position:absolute;left:14px;top:13px;width:20px;height:20px;border-radius:50%;
   background:var(--gold);color:#0e2b52;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .free li b{color:#ffd86b;font-weight:800}
-.free .note{font-size:13px;color:#bcd2ee;margin:13px 0 0;line-height:1.6}
+.free .note{font-size:13px;color:#bcd2ee;margin:13px 0 0;line-height:1.7}
 
-footer{margin:46px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);text-align:center}
+/* cost */
+.cost{margin:44px 0 0;display:grid;gap:12px;grid-template-columns:1fr}
+.cost .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 17px}
+.cost .box .n{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--blue)}
+.cost .box b{display:block;font-size:21px;line-height:1.4;color:var(--navy);font-weight:800;margin-top:6px}
+.cost .box p{font-size:14.5px;line-height:1.75;color:var(--muted);margin-top:6px}
+.cost .box.zero{background:var(--navy);border-color:var(--navy)}
+.cost .box.zero .n{color:#9dc4f0}
+.cost .box.zero b{color:#fff}
+.cost .box.zero b .hl{color:#ffd86b}
+.cost .box.zero p{color:#bcd2ee}
+
+/* faq */
+.faq{margin-top:16px;display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0}
+.faq summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:flex-start;
+  font-size:16px;line-height:1.65;font-weight:800;color:var(--navy);padding:15px 46px 15px 17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:17px;top:13px;font-size:21px;font-weight:700;color:var(--blue)}
+.faq details[open] summary::after{content:"−"}
+.faq .a{font-size:15px;line-height:1.8;color:#41556f;padding:0 17px 16px;margin-top:-3px}
+
+/* contact */
+#contact{scroll-margin-top:20px}
+.contact-card{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:22px 20px;box-shadow:0 10px 30px rgba(16,48,95,.07);text-align:center}
+.contact-card .big{font-size:16.5px;line-height:1.7;font-weight:800;color:var(--navy)}
+.contact-card .sub{font-size:14.5px;line-height:1.75;color:var(--muted);margin-top:6px}
+.cbtn{display:block;margin-top:16px;background:var(--blue);color:#fff;text-decoration:none;
+  border-radius:14px;padding:16px 14px;font-size:18px;font-weight:800;letter-spacing:.01em}
+.cbtn small{display:block;font-size:12.5px;font-weight:600;color:#cfe3fb;letter-spacing:.02em;margin-top:3px}
+.contact-card .office{font-size:14px;line-height:1.7;color:#41556f;margin-top:10px}
+.contact-card .office a{color:var(--navy);font-weight:700;text-decoration:none}
+.contact-card .kakao-note{font-size:13px;line-height:1.7;color:var(--muted);margin-top:8px}
+
+footer{margin:44px 0 0;padding:24px 0 24px;border-top:1px solid var(--line);text-align:center}
 footer .mark{font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--navy)}
-footer .disc{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.6}
+footer .biz{font-size:13px;line-height:1.8;color:#41556f;margin:9px 0 0}
+footer .biz a{color:var(--navy);font-weight:700;text-decoration:none}
+footer .disc{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.75}
 footer .more{margin:14px 0 0;font-size:13.5px}
 footer .more a{color:var(--blue);font-weight:700;text-decoration:none}
+
+/* sticky cta */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:rgba(243,247,253,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.sticky-cta .inner{max-width:1080px;margin:0 auto;display:flex;gap:8px}
+.sticky-cta a{flex:1;text-align:center;text-decoration:none;border-radius:13px;padding:14px 8px;
+  font-size:16.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.sticky-cta .call{background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(31,95,174,.25)}
+.sticky-cta .kakao{background:#fee500;color:#3c1e1e}
 
 @media (min-width:700px){
   .cards{grid-template-columns:repeat(3,1fr)}
@@ -126,11 +196,15 @@ footer .more a{color:var(--blue);font-weight:700;text-decoration:none}
   .card{padding:22px}
   .shots{grid-template-columns:repeat(3,1fr)}
   .free{padding:30px 28px 26px}
+  .cost{grid-template-columns:1fr 1fr}
+  .contact-card{padding:26px 24px}
+  .cbtn{max-width:420px;margin-left:auto;margin-right:auto}
 }
 @media (max-width:359px){
   .screen{width:200px;height:400px}
   .screen iframe{transform:scale(.513)}
   .phone{width:220px}
+  .sticky-cta a{font-size:15px;padding:13px 6px}
 }
 </style>
 <script>
@@ -140,18 +214,20 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
 </head>
 <body>
 
-<div class="topbar">탑신디 · 소상공인·자영업자 QR 모바일 가게 안내판 제작</div>
+<div class="topbar">탑신디 · 소상공인·자영업자 QR 모바일 가게 페이지 제작</div>
 
 <div class="wrap">
   <header class="top">
-    <div class="brand">TOPSINDI · 소상공인 · 자영업자 맞춤 제작</div>
-    <h1>소상공인·자영업자를 위한<br>QR 모바일 가게 안내판 제작</h1>
-    <p class="lead">사장님 가게에 꼭 맞는 QR코드 기반 모바일 안내판을 만들어 드립니다.<br>손님은 앱 설치·로그인·가입 없이 QR만 찍으면 메뉴·가격·오시는 길을 바로 봅니다.</p>
+    <div class="brand"><span class="en">TOPSINDI</span> · 소상공인 · 자영업자 맞춤 제작</div>
+    <p class="kicker">소상공인·자영업자를 위한 QR 모바일 가게 페이지 제작</p>
+    <h1>가격 묻는 전화, 외국인 손님 응대<br><span class="hl">QR 한 장이 대신합니다</span></h1>
+    <p class="lead">해운대 네일숍 실제 납품 페이지입니다 · 한국어 English 中文 日本語<br>손님은 앱 설치·로그인·가입 없이 QR만 찍으면 메뉴·가격·오시는 길을 바로 봅니다.</p>
     <ul class="promise">
       <li>설치 없음</li><li>로그인 없음</li><li>가입 없음</li>
     </ul>
   </header>
 
+  <p class="cards-note">실제 납품 사례 1곳과, 업종별로 만든 가상 샘플 2곳입니다.</p>
   <div class="cards">
     <!-- 1 -->
     <article class="card">
@@ -174,18 +250,18 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
 
     <!-- 2 -->
     <article class="card">
-      <div class="kind"><span class="badge sample">샘플</span><span class="badge type">미용실 · 헤어</span></div>
-      <div class="phone"><div class="screen"><iframe src="./happyus/" title="해피어스헤어 샘플 미리보기" loading="lazy" tabindex="-1" sandbox="allow-scripts"></iframe></div></div>
+      <div class="kind"><span class="badge sample">가상 샘플</span><span class="badge type">미용실 · 헤어</span></div>
+      <div class="phone"><div class="screen"><iframe src="./happyus/" title="라온헤어 샘플 미리보기" loading="lazy" tabindex="-1" sandbox="allow-scripts"></iframe></div></div>
       <div>
-        <h2>해피어스헤어</h2>
-        <p class="desc">해운대역 푸르지오 더원 상가동 209호. 2025년 8월에 문을 연 미용실을 모델로 만든 샘플입니다.</p>
+        <h2>해운대 라온헤어</h2>
+        <p class="desc">미용실 업종을 보여 드리려고 만든 가상의 가게입니다. 커트·컬러·펌·클리닉 가격표 구성을 보실 수 있습니다.</p>
         <ul class="facts">
           <li>커트 · 컬러 · 펌 · 클리닉 가격표</li>
-          <li>해운대역 3번 출구 <b>도보 6분</b></li>
-          <li>전화 · 영업시간은 <b>매장 확인 후</b> 채웁니다</li>
+          <li>사진 자리 · 오시는 길 · 영업시간</li>
+          <li>가상 상호 · 가상 연락처로 만든 <b>샘플</b></li>
         </ul>
       </div>
-      <div class="qrbox"><img src="qr/happyus.png" alt="해피어스헤어 샘플 QR"><div><b>QR로 바로 열기</b>휴대폰 카메라로 이 QR을 찍어 보세요.</div></div>
+      <div class="qrbox"><img src="qr/happyus.png" alt="라온헤어 샘플 QR"><div><b>QR로 바로 열기</b>휴대폰 카메라로 이 QR을 찍어 보세요.</div></div>
       <div class="actions">
         <a class="btn main" href="./happyus/" target="_blank" rel="noopener">샘플 열기</a>
       </div>
@@ -193,18 +269,18 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
 
     <!-- 3 -->
     <article class="card">
-      <div class="kind"><span class="badge sample">샘플</span><span class="badge type">식당 · 양꼬치</span></div>
-      <div class="phone"><div class="screen"><iframe src="./yangkochi/" title="해운대양꼬치 샘플 미리보기" loading="lazy" tabindex="-1" sandbox="allow-scripts"></iframe></div></div>
+      <div class="kind"><span class="badge sample">가상 샘플</span><span class="badge type">식당 · 양꼬치</span></div>
+      <div class="phone"><div class="screen"><iframe src="./yangkochi/" title="은하양꼬치 샘플 미리보기" loading="lazy" tabindex="-1" sandbox="allow-scripts"></iframe></div></div>
       <div>
-        <h2>해운대양꼬치 &amp; 마라훠꿔</h2>
-        <p class="desc">해운대역 5번 출구 1~2분, 2층. 실제 가게 사진과 메뉴로 만든 샘플입니다.</p>
+        <h2>해운대 은하양꼬치 &amp; 마라훠궈</h2>
+        <p class="desc">식당 업종을 보여 드리려고 만든 가상의 가게입니다. 메뉴와 가격, 사진, 영업시간 구성을 보실 수 있습니다.</p>
         <ul class="facts">
           <li>양꼬치 · 마라 · 요리 · 세트 메뉴</li>
-          <li>가게 사진 3장 · 영업시간 · 주차 안내</li>
-          <li>전화 <b>051-742-8555</b> 바로 걸기</li>
+          <li>가게 사진 · 영업시간 · 주차 안내</li>
+          <li>가상 상호 · 가상 연락처로 만든 <b>샘플</b></li>
         </ul>
       </div>
-      <div class="qrbox"><img src="qr/yangkochi.png" alt="해운대양꼬치 샘플 QR"><div><b>QR로 바로 열기</b>휴대폰 카메라로 이 QR을 찍어 보세요.</div></div>
+      <div class="qrbox"><img src="qr/yangkochi.png" alt="은하양꼬치 샘플 QR"><div><b>QR로 바로 열기</b>휴대폰 카메라로 이 QR을 찍어 보세요.</div></div>
       <div class="actions">
         <a class="btn main" href="./yangkochi/" target="_blank" rel="noopener">샘플 열기</a>
       </div>
@@ -216,37 +292,49 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
     <div class="shots">
       <figure class="shot">
         <img src="img/store-qr-entrance.jpg" alt="가게 입구 유리에 붙은 가격표 QR 안내판과 명함통" loading="lazy" width="900" height="1599">
-        <figcaption class="cap"><em>입구 · 카운터</em><b>가게 입구 안내판 QR</b>
+        <figcaption class="cap"><em>입구 · 카운터</em><b>입구용 QR 스티커</b>
           <span>문 앞·카운터에 붙여 두면 손님이 바로 메뉴와 가격, 영업시간을 확인합니다.</span></figcaption>
       </figure>
       <figure class="shot">
         <img src="img/store-qr-wifi.jpg" alt="매장 안내 데스크 위의 와이파이 자동접속 QR 스탠드" loading="lazy" width="900" height="1599">
-        <figcaption class="cap"><em>매장 안내데스크</em><b>매장 내부 와이파이 QR</b>
+        <figcaption class="cap"><em>매장 안내데스크</em><b>매장용 QR · 와이파이</b>
           <span>비밀번호를 일일이 알려드리지 않아도, 스캔 한 번으로 자동 접속됩니다.</span></figcaption>
       </figure>
       <figure class="shot">
         <img src="img/store-qr-review.jpg" alt="테이블 위의 네이버 영수증 리뷰 QR 스탠드" loading="lazy" width="900" height="1599">
-        <figcaption class="cap"><em>테이블</em><b>네이버 영수증 리뷰 QR</b>
+        <figcaption class="cap"><em>테이블</em><b>매장용 QR · 네이버 리뷰</b>
           <span>테이블에 두면 손님이 바로 리뷰 페이지로 이동합니다.</span></figcaption>
       </figure>
     </div>
-    <p class="lead" style="margin-top:16px;max-width:none;font-size:15px;color:#5c7089;text-align:left">
+    <p class="lead" style="margin-top:16px;max-width:none;font-size:15px;line-height:1.8;color:#5c7089;text-align:left">
       위 사진은 실제로 만들어 드린 네일트리 매장 모습입니다. 가게마다 사정에 맞춰 자리를 정합니다.
     </p>
   </section>
 
   <section class="free">
     <span class="tag">FREE · 제작 혜택</span>
-    <h2>홈페이지를 만들면<br><span class="hl">QR 안내판을 무료로 드립니다</span></h2>
+    <h2>모바일 가게 페이지를 만들면<br><span class="hl">QR 2종을 무료로 드립니다</span></h2>
     <ul>
-      <li><b>가게(사무실) 입구 부착용 안내판 QR — 무료 제공</b></li>
-      <li><b>매장 내부용 와이파이 또는 리뷰 링크 QR — 홈페이지 제작 시 1종 무료 제공</b></li>
+      <li><b>입구용 QR 스티커</b> — 모바일 가게 페이지로 바로 연결되는 QR입니다.</li>
+      <li><b>매장용 QR 1종</b> — 와이파이 접속 또는 네이버 리뷰 링크 중에서 하나 골라 드립니다.</li>
     </ul>
-    <p class="note">무료 QR은 홈페이지 제작을 함께 맡기실 때 드리는 혜택입니다. 붙일 자리와 크기는 상담할 때 정합니다.</p>
+    <p class="note">무료 QR은 모바일 가게 페이지 제작을 함께 맡기실 때 드리는 혜택입니다. 붙일 자리와 크기는 상담할 때 정합니다.</p>
   </section>
 
   <section class="block">
-    <div class="sec-h"><h2>페이지에 들어가는 것</h2><span class="en">WHAT IS INCLUDED</span></div>
+    <div class="sec-h"><h2>사장님 진행 순서</h2><span class="en">HOW TO START</span></div>
+    <ol class="steps">
+      <li><b>상담</b> — 전화로 가게 이야기를 듣습니다.<em>업종과 손님층에 맞춰 구성을 정합니다.</em></li>
+      <li><b>사진 · 가격표 보내기 (카톡)</b> — 휴대폰으로 찍은 사진이면 충분합니다.<em>메뉴판 사진 한 장, 가게 사진 몇 장이면 됩니다.</em></li>
+      <li><b>시안 확인</b> — 만든 페이지를 링크로 보내 드립니다.</li>
+      <li><b>수정</b> — 바꿀 부분을 말씀해 주시면 고칩니다.</li>
+      <li><b>QR 납품</b> — 입구용 QR 스티커와 매장용 QR 1종을 드립니다.</li>
+    </ol>
+    <p class="hand-note">사장님은 사진만 보내주시면 됩니다.<span>글과 구성은 탑신디가 만들어 드립니다. 걸리는 시간은 상담할 때 말씀드립니다.</span></p>
+  </section>
+
+  <section class="block">
+    <div class="sec-h"><h2>모바일 가게 페이지에 들어가는 것</h2><span class="en">WHAT IS INCLUDED</span></div>
     <div class="grid2">
       <div class="item"><b>가게 이름과 한 줄 소개</b><span>손님이 QR을 찍었을 때 제일 먼저 보이는 화면입니다.</span></div>
       <div class="item"><b>메뉴와 가격</b><span>사장님이 정한 가격 그대로 넣습니다. 글자를 크게 넣어 멀리서도 보입니다.</span></div>
@@ -257,23 +345,72 @@ try{ sessionStorage.setItem("nt_lang","ko"); sessionStorage.setItem("qr_lang","k
       <div class="item"><b>4개 언어</b><span>한국어 · English · 中文 · 日本語. 외국인 손님도 자기 말로 봅니다.</span></div>
       <div class="item"><b>수정</b><span>가격이나 시간이 바뀌면 탑신디에 말씀만 하시면 됩니다.</span></div>
     </div>
+    <p class="lead" style="margin-top:14px;max-width:none;font-size:14.5px;line-height:1.8;color:#5c7089;text-align:left">
+      손님은 QR을 찍고, 설치 없이 바로 이 화면을 봅니다. 네이버 플레이스와 함께 쓰셔도 됩니다.
+    </p>
+  </section>
+
+  <section class="cost">
+    <div class="box zero">
+      <div class="n">MONTHLY COST</div>
+      <b>월 유지비 <span class="hl">0원</span></b>
+      <p>페이지를 올려 두는 데 매달 나가는 비용은 없습니다. 따로 결제하실 구독료도 없습니다.</p>
+    </div>
+    <div class="box">
+      <div class="n">EDIT &amp; UPDATE</div>
+      <b>수정 안내</b>
+      <p>가격표나 영업시간이 바뀌면 사진 한 장 보내 주세요. 숫자와 글자는 그때마다 바꿔 드립니다. 페이지 구조를 새로 바꾸는 일은 상담할 때 정합니다.</p>
+    </div>
   </section>
 
   <section class="block">
-    <div class="sec-h"><h2>손님이 보는 순서</h2><span class="en">HOW IT WORKS</span></div>
-    <ol class="steps">
-      <li>테이블이나 입구에 붙은 <b>QR을 찍습니다</b>.</li>
-      <li>앱 설치도, 로그인도, 가입도 없이 <b>브라우저에서 바로 열립니다</b>.</li>
-      <li>메뉴와 가격, 사진, 오시는 길, 영업시간을 <b>한 화면에서</b> 봅니다.</li>
-      <li>전화 버튼을 누르면 <b>가게로 바로 전화</b>가 걸립니다.</li>
-    </ol>
+    <div class="sec-h"><h2>자주 묻는 질문</h2><span class="en">FAQ</span></div>
+    <div class="faq">
+      <details>
+        <summary>네이버 플레이스가 있는데 왜 필요해요?</summary>
+        <div class="a">외국인 손님은 네이버를 잘 쓰지 않습니다. 플레이스에는 다른 가게 광고와 리뷰가 섞여 있어서 우리 가게 메뉴가 한눈에 보이지 않습니다. 이 페이지는 우리 가게 메뉴·가격·오시는 길만 크게 보여 주고, 네이버 플레이스와 함께 쓰셔도 됩니다.</div>
+      </details>
+      <details>
+        <summary>가격이 바뀌면 어떻게 하나요?</summary>
+        <div class="a">바뀐 가격표 사진을 카톡으로 보내 주시면 숫자를 바꿔 드립니다. 월 유지비는 들지 않습니다.</div>
+      </details>
+      <details>
+        <summary>제가 직접 할 일이 있나요?</summary>
+        <div class="a">사진과 가격표만 보내 주시면 됩니다. 글과 화면 구성은 탑신디가 만들고, 시안을 보시고 바꿀 부분만 말씀해 주시면 됩니다. 컴퓨터를 잘 몰라도 됩니다.</div>
+      </details>
+      <details>
+        <summary>QR은 어디에 붙여요?</summary>
+        <div class="a">입구용 QR 스티커는 문 앞이나 카운터에, 매장용 QR은 테이블이나 안내데스크에 두시면 됩니다. 어디에 붙이면 좋을지 상담할 때 같이 정해 드립니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="sec-h"><h2>상담 문의</h2><span class="en">CONTACT</span></div>
+    <div class="contact-card">
+      <p class="big">사장님 가게에 어떤 구성이 맞을지 바로 말씀드립니다.</p>
+      <p class="sub">전화 주시면 상담부터 시작합니다. 부담 없이 연락 주세요.</p>
+      <a class="cbtn" href="tel:01035642312">010-3564-2312 전화하기<small>탑신디 · 주희영</small></a>
+      <p class="office">사무실 <a href="tel:0514620045">051-462-0045</a></p>
+      <p class="kakao-note">카톡 상담은 오픈채팅방을 준비하고 있습니다. 준비되면 이 자리에서 바로 연결됩니다.</p>
+    </div>
   </section>
 
   <footer>
-    <div class="mark">탑신디 제작 샘플 · 실제 매장 안내는 매장에 확인</div>
-    <p class="disc">네일트리는 실제 납품 사례입니다. 해피어스헤어와 해운대양꼬치&amp;마라훠꿔 페이지는 영업용으로 만든 샘플이며, 가게의 공식 페이지가 아닙니다.<br>표시된 정보 중 확인되지 않은 항목은 비워 두었습니다.</p>
+    <div class="mark">탑신디 · TOPSINDI</div>
+    <p class="biz">상호 탑신디 · 대표자 주희영 · 사업자등록번호 510-27-02837</p>
+    <p class="biz">부산 해운대구 구남로18번길, 408호 (우동, 해운대비치오피스텔)</p>
+    <p class="biz">전화 <a href="tel:0514620045">051-462-0045</a> · <a href="tel:01035642312">010-3564-2312</a></p>
+    <p class="disc">네일트리는 실제 납품 사례입니다. 해운대 라온헤어와 해운대 은하양꼬치&amp;마라훠궈 페이지는 가상의 가게로 만든 샘플이며, 실제 매장 정보가 아닙니다.</p>
     <p class="more"><a href="./">다른 업종 샘플 3종 보기 →</a></p>
   </footer>
+</div>
+
+<div class="sticky-cta">
+  <div class="inner">
+    <a class="call" href="tel:01035642312">전화하기</a>
+    <a class="kakao" href="#contact">카톡 상담</a>
+  </div>
 </div>
 
 </body>
