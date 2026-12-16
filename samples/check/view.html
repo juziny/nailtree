@@ -1,0 +1,17 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>viewport check</title>
+<style>html,body{margin:0;padding:0;background:#5b6470;font:12px/1.5 monospace;color:#fff}
+#bar{padding:4px 8px}iframe{border:0;display:block;background:#fff}</style></head>
+<body><div id="bar">checking…</div>
+<iframe id="f" width="390" height="844"></iframe>
+<script>
+var p=new URLSearchParams(location.search);
+var f=document.getElementById('f');
+var w=p.get('w')||'390', h=p.get('h')||'844';
+f.width=w; f.height=h;
+f.src=p.get('src')||'../portfolio.html';
+function report(){try{var d=f.contentDocument,win=f.contentWindow,de=d.documentElement;
+var kakao=[].slice.call(d.querySelectorAll('a[href*="open.kakao.com"]')).map(function(a){return a.textContent.trim()+'→'+a.getAttribute('href')+'/'+a.target+'/'+a.rel;});
+document.getElementById('bar').textContent=w+'x'+h+' · '+'scrollY='+Math.round(win.scrollY)+' scrollWidth='+de.scrollWidth+' clientWidth='+de.clientWidth+' · kakao('+kakao.length+'): '+kakao.join(' ; ');}catch(e){document.getElementById('bar').textContent='err '+e}}
+f.addEventListener('load',function(){setTimeout(report,500)});
+setTimeout(report,1500);
+</script></body></html>
