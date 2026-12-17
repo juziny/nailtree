@@ -9,6 +9,11 @@
 <style>
   :root{--navy:#10305f;--blue:#2b5aa8;--gold:#e0a500;--ink:#16233a;--gray:#5a6575;--line:#e2e7f0;--paper:#f6f8fc}
   *{box-sizing:border-box}
+  /* 텍스트 드래그·길게 눌러 복사 방지 (네일트리 페이지와 동일) */
+  body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none}
+  img{-webkit-user-drag:none;user-select:none}
+  input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--paper);color:var(--ink);
     font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -34,7 +39,7 @@
   footer b{color:var(--navy)}
 </style>
 </head>
-<body>
+<body onselectstart="return false" ondragstart="return false">
 <div class="bar">샘플 · SAMPLE</div>
 <div class="wrap">
   <header>
@@ -44,7 +49,7 @@
     <p class="lead">업종을 눌러 실제로 열리는 메뉴판을 확인해 보세요.<br>사진과 메뉴 구성은 모두 가게에 맞게 바뀝니다.</p>
   </header>
 
-  <p style="margin:18px 0 0;text-align:center"><a href="./portfolio.html" style="display:inline-block;background:#10305f;color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:12px 18px;border-radius:10px">실제 가게 3곳 포트폴리오 보기 →</a></p>
+  <p style="margin:18px 0 0;text-align:center"><a href="https://tops75.co.kr/" style="display:inline-block;background:#10305f;color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:12px 18px;border-radius:10px">실제 가게 3곳 포트폴리오 보기 →</a></p>
 
   <div class="cards">
     <a class="card" href="./mulgil/">
